@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>問天下：AI 問答服務提案｜簡報</title>
+<meta name="description" content="「問天下」AI 問答服務提案簡報：以 FT、日經、NZZ、Bloomberg、經濟學人為標竿，說明天下訂戶專屬的商管與產業脈絡研究助理定位、使用路徑、畫面線框與路線圖。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #D60C18; --red-dark: #9D0505; --red-faded: #FEEBEC;
+  --gray-dark: #48545D; --gray: #939EA7; --gray-bright: #D3D5D7; --gray-pastel: #EEEEEE; --gray-faded: #F7F7F7;
+  --blue: #003A9F; --fg: #1A1A1A; --bg: #FFFFFF;
+  --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Roboto", sans-serif;
+  --serif: "Noto Serif TC", "PingFang TC", "Songti TC", serif;
+  --en: "Roboto", "Helvetica Neue", Arial, sans-serif;
+  --bar-h: 52px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: #2B3238; color: var(--fg); font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow: hidden; }
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* ---------- Deck mode ---------- */
+.stage { position: fixed; inset: 0 0 var(--bar-h) 0; overflow: hidden; }
+.deck { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; transform-origin: 0 0; }
+.slide { position: absolute; inset: 0; display: none; flex-direction: column; background: var(--bg); padding: 52px 72px 64px; font-size: 23px; line-height: 1.6; overflow: hidden; }
+.slide.active { display: flex; }
+
+/* ---------- Slide parts ---------- */
+.s-top { display: flex; align-items: center; gap: 12px; font-size: .7em; color: var(--gray-dark); margin-bottom: 1.4em; letter-spacing: .04em; }
+.s-top::before { content: ""; width: 4px; height: 1.2em; background: var(--red); }
+.s-top b { color: var(--red); font-weight: 500; }
+.s-title { font-size: 1.9em; line-height: 1.35; font-weight: 700; margin: 0 0 .45em; letter-spacing: -0.01em; }
+.s-lead { font-size: 1em; color: var(--gray-dark); margin: 0 0 1em; max-width: 54em; }
+.s-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: .9em; }
+.s-foot { position: absolute; left: 72px; right: 72px; bottom: 22px; display: flex; justify-content: space-between; align-items: center; font-size: .62em; color: var(--gray); border-top: 1px solid var(--gray-pastel); padding-top: 10px; }
+.s-foot a { color: var(--gray-dark); }
+.s-foot a:hover { color: var(--blue); }
+.s-num { font-family: var(--en); }
+.red { color: var(--red); }
+.muted { color: var(--gray-dark); }
+.small { font-size: .78em; }
+.note { font-size: .72em; color: var(--gray); }
+
+.grid { display: grid; gap: .8em; }
+.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.card { border: 1px solid var(--gray-bright); border-radius: 4px; padding: .8em 1em; font-size: .82em; line-height: 1.6; background: var(--bg); }
+.card h3 { font-size: 1.12em; margin: 0 0 .35em; line-height: 1.4; }
+.card p { margin: 0; }
+.card ul { margin: 0; padding-left: 1.2em; }
+.card li { margin: .15em 0; }
+.card.accent { border-top: 3px solid var(--red); }
+.card.fill { background: var(--gray-faded); border-color: var(--gray-faded); }
+.card .tagline { display: block; font-size: .82em; color: var(--red); font-weight: 500; margin-bottom: .2em; letter-spacing: .04em; }
+.stat { display: flex; flex-direction: column; gap: .2em; }
+.stat .num { font-family: var(--en); font-size: 2.1em; font-weight: 700; line-height: 1.1; color: var(--red); }
+.stat .num small { font-size: .5em; font-weight: 500; color: var(--gray-dark); margin-left: .2em; }
+.stat .lab { font-size: .9em; }
+.pill { display: inline-block; font-size: .72em; padding: .1em .6em; border-radius: 2px; background: var(--gray-pastel); color: var(--gray-dark); margin: .15em .2em .15em 0; white-space: nowrap; }
+.pill.red { background: var(--red-faded); color: var(--red-dark); }
+
+table.t { width: 100%; border-collapse: collapse; font-size: .74em; line-height: 1.55; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: .5em .7em; border-bottom: 1px solid var(--gray-pastel); }
+table.t th { background: var(--gray-faded); font-weight: 700; white-space: nowrap; }
+table.t td:first-child { font-weight: 700; white-space: nowrap; }
+.t-wrap { overflow-x: auto; }
+
+/* Cover */
+.cover { justify-content: center; padding: 72px 96px; }
+.cover .eyebrow { color: var(--red); font-size: .8em; font-weight: 500; letter-spacing: .1em; margin: 0 0 1em; }
+.cover h1 { font-family: var(--serif); font-size: 2.7em; line-height: 1.3; margin: 0 0 .5em; letter-spacing: -0.01em; }
+.cover .sub { font-size: 1.05em; color: var(--gray-dark); margin: 0 0 1.6em; max-width: 36em; }
+.cover .meta { display: flex; gap: 2.4em; font-size: .78em; color: var(--gray-dark); border-top: 1px solid var(--gray-pastel); padding-top: 1em; flex-wrap: wrap; }
+.cover .meta b { color: var(--fg); font-weight: 500; margin-right: .5em; }
+.cover-bar { position: absolute; left: 0; top: 0; bottom: 0; width: 12px; background: var(--red); }
+.cta { display: inline-flex; align-items: center; gap: .6em; margin-top: 1.4em; font-size: .82em; border: 1px solid var(--gray-bright); border-radius: 4px; padding: .55em 1em; color: var(--fg); align-self: flex-start; }
+.cta:hover { text-decoration: none; border-color: var(--gray-dark); }
+.cta span { color: var(--blue); }
+
+/* Timeline (slide 3) */
+.shift { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 1.2em; align-items: stretch; }
+.shift .arrow { align-self: center; font-size: 1.8em; color: var(--red); font-family: var(--en); }
+.era { padding: 1em 1.2em; border-radius: 4px; font-size: .84em; }
+.era.old { background: var(--gray-faded); }
+.era.new { border: 1px solid var(--gray-bright); border-top: 3px solid var(--red); }
+.era h3 { margin: 0 0 .5em; font-size: 1.1em; }
+.era .yr { font-family: var(--en); color: var(--gray-dark); font-weight: 500; }
+.era ul { margin: 0; padding-left: 1.2em; }
+.era li { margin: .25em 0; }
+
+/* Flow (slide 11) */
+.flow { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .5em; }
+.step { position: relative; border-top: 3px solid var(--red); background: var(--gray-faded); padding: .6em .6em .7em; font-size: .7em; line-height: 1.5; }
+.step b { display: block; font-size: 1.15em; margin-bottom: .3em; }
+.step .n { font-family: var(--en); color: var(--red); font-weight: 700; font-size: .95em; }
+
+/* Roadmap (slide 13) */
+.road { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 2px solid var(--gray-bright); }
+.phase { padding: 1em 1em 0 0; font-size: .78em; line-height: 1.6; position: relative; }
+.phase::before { content: ""; position: absolute; top: -8px; left: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 3px solid var(--red); }
+.phase .when { font-family: var(--en); color: var(--gray-dark); font-size: .9em; margin-top: .4em; }
+.phase h3 { font-size: 1.15em; margin: .1em 0 .5em; }
+.phase ul { margin: 0; padding-left: 1.1em; }
+.phase li { margin: .2em 0; }
+
+/* Decision list */
+ol.dec { margin: 0; padding: 0; list-style: none; counter-reset: d; font-size: .82em; }
+ol.dec li { counter-increment: d; display: grid; grid-template-columns: 2em 1fr; gap: .4em; padding: .45em 0; border-bottom: 1px solid var(--gray-pastel); line-height: 1.5; }
+ol.dec li::before { content: counter(d); font-family: var(--en); font-weight: 700; color: var(--red); }
+
+/* Links slide */
+.chapters { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .6em; }
+.chapters a { display: flex; flex-direction: column; gap: .3em; border: 1px solid var(--gray-bright); border-radius: 4px; padding: .8em; font-size: .74em; color: var(--fg); line-height: 1.5; }
+.chapters a:hover { text-decoration: none; border-color: var(--gray-dark); }
+.chapters .cn { font-family: var(--en); color: var(--red); font-weight: 700; }
+.chapters b { font-size: 1.1em; }
+.url { font-family: var(--en); font-size: .82em; word-break: break-all; }
+
+/* ---------- Controls ---------- */
+.bar { position: fixed; left: 0; right: 0; bottom: 0; height: var(--bar-h); background: #1F252A; color: #fff; display: flex; align-items: center; gap: 10px; padding: 0 16px; font-size: 14px; z-index: 10; }
+.bar .ctl { font: inherit; color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.28); border-radius: 4px; padding: 5px 12px; cursor: pointer; white-space: nowrap; text-decoration: none; }
+.bar .ctl:hover { border-color: #fff; text-decoration: none; }
+.bar .ctl:disabled { opacity: .35; cursor: default; }
+.bar .count { font-family: var(--en); min-width: 64px; text-align: center; color: rgba(255,255,255,.85); }
+.bar .spacer { flex: 1; }
+.bar .hint { color: rgba(255,255,255,.55); font-size: 12px; }
+.progress { position: fixed; left: 0; bottom: var(--bar-h); height: 3px; background: var(--red); width: 0; z-index: 11; transition: width 200ms; }
+
+.overview { position: fixed; inset: 0 0 var(--bar-h) 0; background: rgba(31, 37, 42, .96); z-index: 20; overflow-y: auto; padding: 32px; display: none; }
+.overview.open { display: block; }
+.overview h2 { color: #fff; font-size: 18px; margin: 0 0 16px; font-weight: 500; }
+.ov-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.ov-grid button { font: inherit; text-align: left; background: #fff; border: 0; border-radius: 4px; padding: 14px 16px; cursor: pointer; display: flex; gap: 10px; line-height: 1.5; font-size: 14px; color: var(--fg); border-top: 3px solid transparent; }
+.ov-grid button:hover, .ov-grid button.cur { border-top-color: var(--red); }
+.ov-grid .on { font-family: var(--en); color: var(--red); font-weight: 700; min-width: 22px; }
+
+/* ---------- Reflow mode (narrow screens): slides stack and scroll ---------- */
+body.reflow { overflow: auto; background: var(--bg); }
+body.reflow .stage { position: static; overflow: visible; }
+body.reflow .deck { position: static; width: auto; height: auto; transform: none !important; }
+body.reflow .slide { position: relative; display: flex; inset: auto; padding: 36px 18px 64px; font-size: 15px; border-bottom: 8px solid var(--gray-pastel); overflow: visible; }
+body.reflow .s-foot { left: 18px; right: 18px; bottom: 16px; }
+body.reflow .g2, body.reflow .g3, body.reflow .g4, body.reflow .chapters, body.reflow .road { grid-template-columns: minmax(0, 1fr); }
+body.reflow .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+body.reflow .shift { grid-template-columns: minmax(0, 1fr); }
+body.reflow .shift .arrow { transform: rotate(90deg); justify-self: center; }
+body.reflow .phase { padding: 1em 0 1em 1.4em; border-left: 2px solid var(--gray-bright); }
+body.reflow .road { border-top: 0; }
+body.reflow .phase::before { top: 1.2em; left: -8px; }
+body.reflow .cover { min-height: 88vh; padding: 48px 22px; }
+body.reflow .cover h1 { font-size: 2.1em; }
+body.reflow .cover-bar { width: 6px; }
+body.reflow table.t { min-width: 560px; }
+body.reflow .bar .hint, body.reflow #prev, body.reflow #next, body.reflow .count { display: none; }
+body.reflow .progress { display: none; }
+body.reflow .stage { padding-bottom: var(--bar-h); }
+
+@media print {
+  @page { size: 1280px 720px; margin: 0; }
+  body { overflow: visible; background: #fff; }
+  .bar, .progress, .overview { display: none !important; }
+  .stage { position: static; }
+  .deck { position: static; transform: none !important; width: 1280px; height: auto; }
+  .slide { position: relative; display: flex !important; width: 1280px; height: 720px; break-after: page; }
+}
+</style>
+<style>
+.g5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.g6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.learn { margin-top: .6em; padding-top: .5em; border-top: 1px solid var(--gray-pastel); }
+.learn b { display: block; color: var(--red); font-size: .85em; }
+.do-dont .card ul { font-size: .95em; }
+td.hl { color: var(--red); font-weight: 700; background: var(--red-faded); }
+.persona { display: flex; gap: .7em; align-items: center; margin-bottom: .5em; }
+.persona .av { width: 1.9em; height: 1.9em; border-radius: 50%; background: var(--red); color: #fff; font-family: var(--en); font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none; }
+.persona small { display: block; color: var(--red); font-size: .82em; }
+.q { font-size: .95em; margin: .35em 0; color: var(--fg); }
+.journey { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .5em; }
+.journey .step:nth-child(5) { background: var(--red-faded); }
+/* wireframes */
+.wf-wrap { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 1.2em; flex: 1; min-height: 0; }
+.wf { border: 1px solid var(--gray-bright); border-radius: 6px; overflow: hidden; font-size: .66em; line-height: 1.5; background: #fff; display: flex; flex-direction: column; }
+.wf-bar { background: var(--gray-faded); color: var(--gray); padding: .35em .8em; border-bottom: 1px solid var(--gray-pastel); font-family: var(--en); }
+.wf-in { padding: 1em 1.3em; display: flex; flex-direction: column; gap: .6em; flex: 1; }
+.ln { height: .55em; background: var(--gray-pastel); border-radius: 2px; }
+.ln.s { width: 65%; }
+.mod { border: 1px solid var(--gray-bright); background: var(--gray-faded); border-radius: 6px; padding: .9em 1em; display: flex; flex-direction: column; gap: .6em; }
+.mod-h { display: flex; gap: 1em; align-items: baseline; }
+.mod-h b { color: var(--red); font-size: 1.3em; }
+.mod-h span { color: var(--gray-dark); }
+.chips { display: grid; grid-template-columns: 1fr 1fr; gap: .5em; }
+.chip { border: 1px solid var(--gray); border-radius: 999px; padding: .3em .9em; background: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chip.ext { border-color: var(--red); }
+.inp { display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--gray); border-radius: 6px; background: #fff; padding: .35em .4em .35em .9em; color: var(--gray); }
+.inp span.send { background: var(--red); color: #fff; border-radius: 4px; padding: .2em .9em; font-weight: 700; }
+.disc { color: var(--gray); font-size: .92em; }
+.ans { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 1.2em; }
+.ref { color: var(--blue); font-weight: 700; }
+.datacard { background: var(--gray-faded); border-radius: 6px; padding: .7em 1em; }
+.bars { display: flex; align-items: flex-end; gap: 1.4em; height: 4.2em; margin-top: .4em; }
+.bars div { width: 2.6em; background: var(--gray); position: relative; }
+.bars div.on { background: var(--red); }
+.bars div span { position: absolute; bottom: -1.5em; left: 0; right: 0; text-align: center; color: var(--gray); font-family: var(--en); }
+.src { border: 1px solid var(--gray-bright); background: var(--gray-faded); border-radius: 6px; padding: .5em .8em; margin-bottom: .5em; }
+.src b { color: var(--blue); display: block; }
+.fchips { display: flex; gap: .5em; flex-wrap: wrap; }
+.fchips .chip { border-color: var(--gray); }
+.annot h3 { color: var(--red); font-size: .9em; margin: 0 0 .4em; }
+.annot ul { margin: 0; padding-left: 1.1em; font-size: .78em; line-height: 1.6; }
+.annot li { margin: .3em 0; }
+.state { display: grid; grid-template-columns: 6.5em 1fr; gap: .5em; background: var(--gray-faded); border-radius: 4px; padding: .4em .8em; font-size: .76em; margin-bottom: .4em; }
+.state b { font-weight: 700; }
+.layer { border-radius: 4px; padding: .8em 1.2em; display: grid; grid-template-columns: 10em 1fr; gap: 1em; font-size: .86em; background: var(--gray-faded); }
+.layer.top { background: var(--red-faded); }
+.layer.top b { color: var(--red); }
+body.reflow .g5, body.reflow .g6, body.reflow .journey, body.reflow .wf-wrap, body.reflow .ans, body.reflow .chips { grid-template-columns: minmax(0, 1fr); }
+body.reflow .layer { grid-template-columns: minmax(0, 1fr); }
+body.reflow .wf { font-size: .8em; }
+</style>
+</head>
+<body>
+<div class="stage">
+<div class="deck" id="deck">
+
+<!-- 1 -->
+<section class="slide cover" data-title="封面">
+  <div class="cover-bar" aria-hidden="true"></div>
+  <p class="eyebrow">天下雜誌數位產品・提案簡報</p>
+  <h1>「問天下」<br>AI 問答服務提案</h1>
+  <p class="sub">定位：天下訂戶專屬的商管與產業脈絡研究助理。<br>目的：對齊定位與標竿同業，啟動畫面設計。</p>
+  <div class="meta">
+    <span><b>日期</b>2026-12-03</span>
+    <span><b>標竿</b>FT・日經・NZZ・Bloomberg・經濟學人</span>
+    <span><b>頁數</b>19 頁・約 15 分鐘</span>
+  </div>
+  <a class="cta" href="https://diedy-cw.github.io/20261203-新聞媒體AI問答服務/" target="_blank" rel="noopener">需要細節與出處時，閱讀完整報告<span>diedy-cw.github.io/20261203-新聞媒體AI問答服務</span></a>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-title="為什麼現在做">
+  <div class="s-top"><b>為什麼現在做</b>問天下 AI 問答服務提案</div>
+  <h2 class="s-title">讀者開始先問 AI，但通用 AI 不可靠，也不帶讀者回來</h2>
+  <div class="s-body">
+    <div class="grid g3">
+      <div class="card stat"><span class="num">10%</span><span class="lab">全球每週用 AI 聊天機器人看新聞的比例（2025 年為 7%）；18～24 歲達 17%。</span></div>
+      <div class="card stat"><span class="num">4%</span><span class="lab">會「總是或經常」從聊天機器人點回原始新聞來源；搜尋是 19%。</span></div>
+      <div class="card stat"><span class="num">45%</span><span class="lab">通用 AI 助理回答新聞問題時，至少有一個重大問題的比例。</span></div>
+    </div>
+    <div class="card fill" style="background:var(--red-faded);border-color:var(--red-faded)"><span class="tagline">機會</span><h3>用天下自己的報導回答、每個答案都能回到原文——把「先問 AI」的讀者留在天下，並讓 AI 問答成為訂閱權益。</h3></div>
+    <p class="note">來源：路透新聞研究所《2026 數位新聞報告》；EBU／BBC（2025/10）</p>
+  </div>
+  <div class="s-foot"><a href="https://diedy-cw.github.io/20261203-新聞媒體AI問答服務/#ch6" target="_blank" rel="noopener">完整報告：第 6 章・成效數據與服務評價</a><span class="s-num"></span></div>
+</section>
+
+<!-- 3 -->
+<section class="slide do-dont" data-title="一句話定位">
+  <div class="s-top"><b>一句話定位</b>問天下 AI 問答服務提案</div>
+  <h2 class="s-title">天下訂戶專屬的商管與產業脈絡研究助理</h2>
+  <p class="s-lead">用天下的報導、2000 大資料與影音，把一件事的來龍去脈講清楚，並讓讀者能回溯原文。</p>
+  <div class="s-body">
+    <div class="grid g2">
+      <div class="card fill"><span class="tagline">DO</span><h3>我們要做</h3><ul><li>訂戶專屬：當作數位全閱讀與團體授權的權益</li><li>只用天下內容回答，找不到就坦白說</li><li>每個答案附出處：文章、即時焦點頁、影音時間點、2000 大數據</li><li>嵌入既有閱讀路徑：文章底部、站內搜尋、特刊頁</li><li>先窄後寬：先一個產業主題、10% 訂戶</li></ul></div>
+      <div class="card"><span class="tagline">DON'T</span><h3>我們不做</h3><ul><li>免費、什麼都能問的綜合新聞聊天室</li><li>靠廣告分潤的外包答案引擎</li><li>全站浮動框，打斷閱讀</li><li>讓 AI 改寫或取代記者的觀點與評論</li><li>用一般文字生成回答營收、排名等數字</li></ul></div>
+    </div>
+  </div>
+  <div class="s-foot"><a href="https://diedy-cw.github.io/20261203-新聞媒體AI問答服務/#ch7" target="_blank" rel="noopener">完整報告：第 7 章・天下定位與產品建議</a><span class="s-num"></span></div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-title="五家標竿同業">
+  <div class="s-top"><b>最接近天下定位的五家標竿</b>問天下 AI 問答服務提案</div>
+  <h2 class="s-title">五家都把 AI 問答當作訂閱權益，而不是流量工具</h2>
+  <div class="s-body">
+    <div class="grid g5" style="flex:1">
+      <div class="card fill"><span class="tagline">Financial Times</span><h3>Ask FT</h3><p>企業方案 FT Professional 專屬。2004 年起報導、行內註腳、日期區間。刻意不答量化題。</p><div class="learn"><b>天下借鏡</b>團體授權＝天下版 FT Professional</div></div>
+      <div class="card fill"><span class="tagline">日本經濟新聞</span><h3>Ask! NIKKEI</h3><p>付費會員專屬。文章底部 2＋2 建議問題、企業新聞時間軸；B2B「AI リサーチ」結合 6.5 萬筆統計。</p><div class="learn"><b>天下借鏡</b>2＋2 建議問題；企業時間軸</div></div>
+      <div class="card fill"><span class="tagline">NZZ</span><h3>FragNZZ</h3><p>2026/10 beta，NZZ Pro 專屬。可問時事、問某位記者寫過的報導；附出處。</p><div class="learn"><b>天下借鏡</b>「問某位主筆」的作者視角</div></div>
+      <div class="card fill"><span class="tagline">Bloomberg</span><h3>AI 搜尋＋ASKB</h3><p>改版後搜尋使用與點擊各 +15%；Terminal 的 ASKB 可產生圖表。</p><div class="learn"><b>天下借鏡</b>數據題用圖表回答</div></div>
+      <div class="card fill"><span class="tagline">The Economist</span><h3>AI Lab・EIU</h3><p>「沒有人想讀 AI 寫的經濟學人」。測試讓訂戶質疑論點；B2B 的 EIU 有 AI 搜尋。</p><div class="learn"><b>天下借鏡</b>「質疑論點」；先確認授權</div></div>
+    </div>
+  </div>
+  <div class="s-foot"><a href="https://diedy-cw.github.io/20261203-新聞媒體AI問答服務/#ch3" target="_blank" rel="noopener">完整報告：第 3 章・標竿同業深度分析</a><span class="s-num"></span></div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-title="標竿對照">
+  <div class="s-top"><b>標竿對照</b>問天下 AI 問答服務提案</div>
+  <h2 class="s-title">組合三家長處：日經的入口＋FT 的權限＋Bloomberg 的數據</h2>
+  <div class="s-body">
+    <div class="t-wrap">
+    <table class="t">
+      <thead><tr><th>面向</th><th>FT</th><th>日經</th><th>NZZ</th><th>Bloomberg</th><th>天下（建議）</th></tr></thead>
+      <tbody>
+        <tr><td>權限</td><td>企業方案</td><td>付費會員</td><td>Pro 方案</td><td>訂戶／Terminal</td><td class="hl">訂戶＋團體授權 Pro</td></tr>
+        <tr><td>資料</td><td>2004 年起報導</td><td>報導＋統計資料</td><td>2018 年起報導</td><td>報導＋市場資料</td><td class="hl">報導＋2000 大＋影音</td></tr>
+        <tr><td>主要入口</td><td>搜尋、主題頁</td><td>文章底部、搜尋</td><td>App、網站</td><td>搜尋、文章頂部</td><td class="hl">文章底部、搜尋、特刊</td></tr>
+        <tr><td>建議問題</td><td>有（後加）</td><td>有（2＋2）</td><td>未公開</td><td>—</td><td class="hl">有（2＋2）</td></tr>
+        <tr><td>數據題</td><td>刻意不答</td><td>結構化資料</td><td>—</td><td>圖表回答</td><td class="hl">走 2000 大資料庫</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">經濟學人的 AI 問答主要在 B2B 的 EIU，詳見完整報告第 3.5 節。</p>
+  </div>
+  <div class="s-foot"><a href="https://diedy-cw.github.io/20261203-新聞媒體AI問答服務/#ch3-6" target="_blank" rel="noopener">完整報告：3.6 五家標竿對照</a><span class="s-num"></span></div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-title="設計原則">
+  <div class="s-top"><b>從標竿學到的設計原則</b>問天下 AI 問答服務提案</div>
+  <h2 class="s-title">六個原則，作為畫面設計的前提</h2>
+  <div class="s-body">
+    <div class="grid g3">
+      <div class="card"><h3><span class="red">01</span>　付費牆後，當權益行銷</h3><p>日經列入訂閱推廣頁並做 2 個月免費體驗；NZZ 綁定 Pro 方案。</p></div>
+      <div class="card"><h3><span class="red">02</span>　只用自家內容，找不到就不答</h3><p>FT 團隊：讀者反而重視「坦白說沒有答案」。</p></div>
+      <div class="card"><h3><span class="red">03</span>　建議問題是必備元件</h3><p>FT 執行長：加入「你可以這樣問」後，參與度明顯提升。</p></div>
+      <div class="card"><h3><span class="red">04</span>　數字走結構化資料</h3><p>FT 不答量化題；日經、Bloomberg 用資料庫與圖表回答。</p></div>
+      <div class="card"><h3><span class="red">05</span>　嵌入閱讀路徑，不另開孤島</h3><p>FT 的下一步：嵌入 App 與自然閱讀路徑。</p></div>
+      <div class="card"><h3><span class="red">06</span>　先窄後寬</h3><p>FT 先 500 人測試；NZZ 先從 2018 年資料開始。</p></div>
+    </div>
+  </div>
+  <div class="s-foot"><a href="https://diedy-cw.github.io/20261203-新聞媒體AI問答服務/#ch3-7" target="_blank" rel="noopener">完整報告：3.7 六個原則</a><span class="s-num"></span></div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-title="成效數據">
+  <div class="s-top"><b>成效數據</b>問天下 AI 問答服務提案</div>
+  <h2 class="s-title">用的人不多，但用的人價值高——成功要看回訪與續訂</h2>
+  <div class="s-body">
+    <div class="grid g4">
+      <div class="card stat"><span class="num">1%</span><span class="lab">Business Insider：使用 AI 搜尋的讀者比例，一年沒明顯成長</span></div>
+      <div class="card stat"><span class="num">+15%</span><span class="lab">Bloomberg：站內 AI 搜尋改版後，使用人數與點擊率各增加</span></div>
+      <div class="card stat"><span class="num">+139%</span><span class="lab">TIME：使用 AI Agent 的讀者，回訪機率高於非使用者</span></div>
+      <div class="card stat"><span class="num">31%</span><span class="lab">Ruhr Nachrichten：讀者點進引用文章的比例</span></div>
+    </div>
+    <div class="card fill"><span class="tagline">解讀提醒</span><p>「使用者 vs. 非使用者」的比較有自我選擇偏誤：本來就投入的讀者才會主動使用。上線時就要做 A/B 測試，用 30／90 日續訂率差異證明效果；觸及人數只作次要指標。</p></div>
+    <p class="note">來源：Digiday（2025/9）、Digital Content Next（2026/4）、Nieman Lab 引 FT Strategies（2025/9）</p>
+  </div>
+  <div class="s-foot"><a href="https://diedy-cw.github.io/20261203-新聞媒體AI問答服務/#ch6-1" target="_blank" rel="noopener">完整報告：6.1 成效數據總表</a><span class="s-num"></span></div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-title="目標使用者與場景">
+  <div class="s-top"><b>目標使用者與場景</b>問天下 AI 問答服務提案</div>
+  <h2 class="s-title">三種讀者、三種情境：都需要「快速掌握脈絡＋可回溯」</h2>
+  <div class="s-body">
+    <div class="grid g3" style="flex:1">
+      <div class="card fill"><div class="persona"><span class="av">1</span><div><h3 style="margin:0">企業主管</h3><small>會議前 10 分鐘</small></div></div><p class="q">「這家公司近三年在 2000 大的排名怎麼變？」</p><p class="q">「台積電海外設廠的進度和風險？」</p></div>
+      <div class="card fill"><div class="persona"><span class="av">2</span><div><h3 style="margin:0">產業分析與企劃人員</h3><small>寫報告、做簡報前</small></div></div><p class="q">「AI 伺服器供應鏈有哪些台灣廠商？各自營收規模？」</p></div>
+      <div class="card fill"><div class="persona"><span class="av">3</span><div><h3 style="margin:0">職場進修讀者</h3><small>讀文章時看不懂</small></div></div><p class="q">「文中說的『主權 AI』是什麼？跟台灣有什麼關係？」</p></div>
+    </div>
+  </div>
+  <div class="s-foot"><a href="https://diedy-cw.github.io/20261203-新聞媒體AI問答服務/#ch7-2" target="_blank" rel="noopener">完整報告：7.2 目標使用者與場景</a><span class="s-num"></span></div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-title="使用路徑">
+  <div class="s-top"><b>使用路徑</b>問天下 AI 問答服務提案</div>
+  <h2 class="s-title">從「讀文章遇到疑問」到「回到原文」的完整閉環</h2>
+  <div class="s-body">
+    <div class="journey">
+      <div class="step"><span class="n">1</span><b>讀文章</b>文章頁或搜尋結果</div>
+      <div class="step"><span class="n">2</span><b>看到建議問題</b>文章底部 2＋2 題</div>
+      <div class="step"><span class="n">3</span><b>得到答案</b>摘要＋行內出處編號</div>
+      <div class="step"><span class="n">4</span><b>追問</b>系統建議下一題</div>
+      <div class="step"><span class="n">5</span><b>開啟出處</b>文章／影音／數據卡</div>
+      <div class="step"><span class="n">6</span><b>延伸</b>收藏、訂閱電子報</div>
+    </div>
+    <div class="grid g2">
+      <div class="card accent"><span class="tagline">轉換</span><h3>非訂戶路徑</h3><p>可試問 3～5 題 → 額度用完時說明「訂戶可無限使用」→ 登入或訂閱數位全閱讀。特刊期間可限時全體開放（比照「AI 問趨勢」72 小時）。</p></div>
+      <div class="card accent"><span class="tagline">升級</span><h3>團體授權 Pro 路徑</h3><p>跨年度企業比較、表格匯出、對話紀錄分享給同事。對應 FT Professional 與日經 AI リサーチ的 B2B 做法。</p></div>
+    </div>
+  </div>
+  <div class="s-foot"><a href="https://diedy-cw.github.io/20261203-新聞媒體AI問答服務/#ch7-4" target="_blank" rel="noopener">完整報告：7.4 產品設計建議</a><span class="s-num"></span></div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-title="入口設計">
+  <div class="s-top"><b>入口設計</b>問天下 AI 問答服務提案</div>
+  <h2 class="s-title">三軌入口，都放在讀者「已經有疑問」的地方</h2>
+  <div class="s-body">
+    <div class="grid" style="grid-template-columns:minmax(0,2.2fr) minmax(0,1fr)">
+      <div class="grid">
+        <div class="card fill"><h3><span class="red">A</span>　文章底部建議問題<span class="pill red" style="margin-left:.6em">主入口</span></h3><p>比照日經：2 題看懂背景、2 題延伸視野，也可自由輸入。<span class="muted small">參考：日經 Ask! NIKKEI</span></p></div>
+        <div class="card fill"><h3><span class="red">B</span>　站內搜尋頂端 AI 摘要</h3><p>搜尋「完整問句」時顯示可收合的摘要；單純關鍵字不顯示。<span class="muted small">參考：FT、Bloomberg、華郵</span></p></div>
+        <div class="card fill"><h3><span class="red">C</span>　特刊與活動入口</h3><p>經濟大預測、2000 大放榜、天下經濟論壇；搭配 LINE 與電子報。<span class="muted small">參考：天下 AI 問趨勢</span></p></div>
+      </div>
+      <div class="card" style="background:var(--red-faded);border-color:var(--red-faded)"><span class="tagline">避免</span><h3>不做全站浮動框</h3><p>TIME 的浮動框被批評遮住頭條、無法關閉。</p><p style="margin-top:.6em">曝光改靠：訂閱推廣頁列為權益、首次使用引導、電子報與 App 推播。《經濟學人》新權益靠站內多處曝光，讓 90% 訂戶知道。</p></div>
+    </div>
+  </div>
+  <div class="s-foot"><a href="https://diedy-cw.github.io/20261203-新聞媒體AI問答服務/#ch5" target="_blank" rel="noopener">完整報告：第 5 章・入口設計</a><span class="s-num"></span></div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-title="線框 A：文章頁底部模組">
+  <div class="s-top"><b>線框 A｜文章頁底部模組（主入口）</b>問天下 AI 問答服務提案</div>
+  <h2 class="s-title">讀完文章，直接問：建議問題＋輸入框＋說明</h2>
+  <div class="s-body">
+    <div class="wf-wrap">
+      <div class="wf" aria-label="文章頁底部模組線框">
+        <div class="wf-bar">cw.com.tw/article/…</div>
+        <div class="wf-in">
+          <div class="ln"></div><div class="ln"></div><div class="ln s"></div>
+          <div class="mod">
+            <div class="mod-h"><b>問天下 AI</b><span>根據天下報導回答・附出處</span></div>
+            <div class="chips"><span class="chip">什麼是「主權 AI」？</span><span class="chip">這家公司近三年 2000 大排名？</span><span class="chip ext">台灣供應鏈誰受惠？</span><span class="chip ext">天下過去怎麼報導這個議題？</span></div>
+            <div class="inp">輸入你的問題……<span class="send">送出</span></div>
+            <div class="disc">AI 可能出錯，請以原文為準・訂戶專屬（非訂戶可試問 3 題）</div>
+          </div>
+        </div>
+      </div>
+      <div class="annot"><h3>設計重點</h3><ul><li>2 題「看懂背景」（灰框）＋ 2 題「延伸視野」（紅框），由系統產生、編輯抽檢</li><li>標題說清楚「根據天下報導回答」，建立信任</li><li>輸入框常駐；說明 AI 限制與訂戶權益</li><li>手機版：模組全寬，建議問題可橫向滑動</li><li>只在文章結尾出現，不打斷閱讀</li></ul></div>
+    </div>
+  </div>
+  <div class="s-foot"><a href="https://diedy-cw.github.io/20261203-新聞媒體AI問答服務/#ch7-4" target="_blank" rel="noopener">完整報告：7.4 產品設計建議</a><span class="s-num"></span></div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-title="線框 B：答案頁">
+  <div class="s-top"><b>線框 B｜答案頁</b>問天下 AI 問答服務提案</div>
+  <h2 class="s-title">答案短、出處清楚、下一步明確</h2>
+  <div class="s-body">
+    <div class="wf" style="flex:1" aria-label="答案頁線框">
+      <div class="wf-in">
+        <div class="ans">
+          <div style="display:flex;flex-direction:column;gap:.6em">
+            <b style="font-size:1.15em">你問：這家公司近三年在 2000 大的排名怎麼變？</b>
+            <div class="ln"></div><div style="display:flex;gap:.4em;align-items:center"><div class="ln" style="flex:1"></div><span class="ref">[1]</span></div><div style="display:flex;gap:.4em;align-items:center"><div class="ln s"></div><span class="ref">[2]</span></div>
+            <div class="datacard"><b style="color:var(--gray-dark)">數據卡｜2000 大排名（來自資料庫查詢）</b><div class="bars"><div style="height:45%"><span>2024</span></div><div style="height:65%"><span>2025</span></div><div class="on" style="height:90%"><span>2026</span></div></div><div style="height:1.4em"></div><span class="disc">附資料年份與調查說明</span></div>
+            <span class="disc" style="font-weight:700">接著問</span>
+            <div class="fchips"><span class="chip">和同業比呢？</span><span class="chip">天下怎麼分析它的轉型？</span><span class="chip">有相關影音嗎？</span></div>
+            <span class="disc">👍 👎 回報問題　｜　AI 整理，非記者撰寫</span>
+          </div>
+          <div>
+            <b style="color:var(--gray-dark)">出處</b>
+            <div class="src"><b>[1] 文章</b>標題・作者・2026/10 第 8xx 期</div>
+            <div class="src"><b>[2] 影音 04:15</b>從此處播放・發言者標註</div>
+            <div class="src"><b>[3] 即時焦點</b>最後更新 12/03 14:20</div>
+            <p class="red" style="margin:.4em 0 0">桌機：出處在右欄<br>手機：出處收合在答案下方，點編號跳出預覽</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="s-foot"><a href="https://diedy-cw.github.io/20261203-新聞媒體AI問答服務/#ch7-4" target="_blank" rel="noopener">完整報告：7.4 產品設計建議</a><span class="s-num"></span></div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-title="出處卡規格">
+  <div class="s-top"><b>出處卡規格</b>問天下 AI 問答服務提案</div>
+  <h2 class="s-title">四種出處卡：讓讀者一眼看出「這是什麼、多新、從哪來」</h2>
+  <div class="s-body">
+    <div class="grid g4" style="flex:1">
+      <div class="card fill"><h3>文章卡</h3><ul><li>標題、作者、刊出日期與期數</li><li>子品牌標示（天下／未來城市／換日線）</li><li>答案中寫明「這是某年某月的報導」</li><li>點擊先預覽，再開全文</li></ul></div>
+      <div class="card fill"><h3>即時焦點卡</h3><ul><li>「最後更新時間」放最醒目</li><li>缺近期報導時，答案頂端標示最新收錄日期</li><li>連到焦點頁對應段落</li></ul></div>
+      <div class="card fill"><h3>影音卡</h3><ul><li>縮圖＋時間點（如 04:15）</li><li>點擊從該秒數播放</li><li>標註發言者，區分記者與受訪者觀點</li><li>Podcast 同樣適用</li></ul></div>
+      <div class="card" style="background:var(--red-faded);border-color:var(--red-faded)"><h3 class="red">數據卡</h3><ul><li>營收、排名、獲利率以表格或圖表呈現</li><li>附資料年份、調查說明</li><li>數字只來自 2000 大資料庫查詢，不由 AI 生成</li><li>Pro 版可匯出</li></ul></div>
+    </div>
+  </div>
+  <div class="s-foot"><a href="https://diedy-cw.github.io/20261203-新聞媒體AI問答服務/#ch7-4" target="_blank" rel="noopener">完整報告：7.4 答案與出處卡</a><span class="s-num"></span></div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-title="設計待辦">
+  <div class="s-top"><b>設計待辦</b>問天下 AI 問答服務提案</div>
+  <h2 class="s-title">需要設計的畫面與狀態</h2>
+  <div class="s-body">
+    <div class="grid g2">
+      <div class="card"><span class="tagline">畫面與元件</span><ul><li>文章底部「問天下」模組（桌機／手機）</li><li>站內搜尋結果頂端的 AI 摘要（可收合）</li><li>答案頁（對話串、追問、出處欄）</li><li>四種出處卡與預覽抽屜</li><li>特刊專屬入口頁</li><li>首次使用引導（能問什麼、AI 限制）</li><li>對話紀錄（訂戶）、匯出與分享（Pro）</li></ul></div>
+      <div>
+        <p class="tagline" style="color:var(--red);font-size:.7em;font-weight:500;margin:0 0 .4em">必須設計的狀態</p>
+        <div class="state"><b>載入中</b><span>目標 10 秒內；顯示「正在查找天下報導」</span></div>
+        <div class="state"><b>找不到</b><span>坦白說明，推薦最相關的報導</span></div>
+        <div class="state"><b>時效提醒</b><span>「天下最近一篇相關報導是 2025/8」</span></div>
+        <div class="state"><b>錯誤前提</b><span>指出前提有誤，再提供相關資訊</span></div>
+        <div class="state"><b>試用額度用完</b><span>說明訂戶權益，導向登入／訂閱</span></div>
+        <div class="state"><b>回饋與回報</b><span>讚／倒讚、回報錯誤，編輯部可追蹤</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="s-foot"><a href="https://diedy-cw.github.io/20261203-新聞媒體AI問答服務/#ch7-4" target="_blank" rel="noopener">完整報告：7.4 產品設計建議</a><span class="s-num"></span></div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-title="品質護欄">
+  <div class="s-top"><b>品質護欄</b>問天下 AI 問答服務提案</div>
+  <h2 class="s-title">上線前就要準備好的四道護欄</h2>
+  <div class="s-body">
+    <div class="grid g2">
+      <div class="card fill"><h3>每日題庫評估</h3><p>繁中財經題庫：錯誤前提、時間詞（最近、上週）、數字題、爭議議題、台灣財經用語。比照 Sky News 每日評估。</p></div>
+      <div class="card fill"><h3>版權白名單</h3><p>先確認《經濟學人》授權譯稿、外部專欄、專訪能否被檢索與摘要。日經就排除了專訪稿。</p></div>
+      <div class="card fill"><h3>擋下與拒答</h3><p>擋下改變角色、口吻的指令；找不到就誠實拒答；清楚區分「記者報導」與「AI 整理」。</p></div>
+      <div class="card fill"><h3>數字不交給生成</h3><p>2000 大的營收、排名一律走資料庫查詢，以表格或圖表呈現。</p></div>
+    </div>
+  </div>
+  <div class="s-foot"><a href="https://diedy-cw.github.io/20261203-新聞媒體AI問答服務/#ch8" target="_blank" rel="noopener">完整報告：第 8 章・主要風險</a><span class="s-num"></span></div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-title="分階段路線圖">
+  <div class="s-top"><b>分階段路線圖</b>問天下 AI 問答服務提案</div>
+  <h2 class="s-title">先窄後寬：從特刊到 Pro 版的四個階段</h2>
+  <div class="s-body">
+    <div class="road">
+      <div class="phase"><div class="when">階段 0</div><h3>特刊延續</h3><ul><li>2027 經濟大預測、全球大趨勢特刊 bot</li><li>驗證：提問數、登入與註冊數</li></ul></div>
+      <div class="phase"><div class="when">階段 1</div><h3>訂戶 beta</h3><ul><li>近 2～3 年報導、先一個產業主題</li><li>文章底部＋搜尋，開放 10% 訂戶</li><li>驗證：7 日回訪、出處點擊、題庫分數</li></ul></div>
+      <div class="phase"><div class="when">階段 2</div><h3>全訂戶</h3><ul><li>全資料庫＋影音逐字稿＋即時焦點頁</li><li>專屬頁面與 App</li><li>驗證：續訂率差異（A/B 測試）</li></ul></div>
+      <div class="phase"><div class="when">階段 3</div><h3>團體授權 Pro</h3><ul><li>2000 大結構化查詢、企業比較、匯出</li><li>驗證：B2B 合約數、續約率</li></ul></div>
+    </div>
+  </div>
+  <div class="s-foot"><a href="https://diedy-cw.github.io/20261203-新聞媒體AI問答服務/#ch7-5" target="_blank" rel="noopener">完整報告：7.5 分階段路線圖</a><span class="s-num"></span></div>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-title="成功指標">
+  <div class="s-top"><b>成功指標</b>問天下 AI 問答服務提案</div>
+  <h2 class="s-title">三層指標：續訂是北極星，觸及不是</h2>
+  <div class="s-body">
+    <div class="layer top"><b>商業成效（北極星）</b><span>使用者 vs. 對照組 30／90 日續訂率差異、試用轉訂率、團體授權升級數</span></div>
+    <div class="layer"><b>使用與習慣</b><span>訂戶 7／30 日回訪率、每次對話提問數、建議問題點擊率、出處點擊率</span></div>
+    <div class="layer"><b>品質與信任</b><span>每日題庫分數、拒答率、負評率、回應時間（目標 10 秒內）</span></div>
+  </div>
+  <div class="s-foot"><a href="https://diedy-cw.github.io/20261203-新聞媒體AI問答服務/#ch6-4" target="_blank" rel="noopener">完整報告：6.4 評估框架</a><span class="s-num"></span></div>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-title="下一步">
+  <div class="s-top"><b>下一步</b>問天下 AI 問答服務提案</div>
+  <h2 class="s-title">啟動設計前需要對齊的決策，與兩週設計衝刺</h2>
+  <div class="s-body">
+    <div class="grid g2" style="gap:1.6em">
+      <ol class="dec">
+        <li><span><b>名稱：</b>「問天下」或其他？</span></li>
+        <li><span><b>權限：</b>數位全閱讀全部可用，還是先限團體授權？</span></li>
+        <li><span><b>第一個主題：</b>半導體、AI，還是永續？</span></li>
+        <li><span><b>資料範圍：</b>近 2 年或 3 年？含不含《經濟學人》授權稿？</span></li>
+        <li><span><b>自建或採購：</b>例如 Arc XP Ask the News？</span></li>
+      </ol>
+      <div class="card fill">
+        <h3>兩週設計衝刺（建議）</h3>
+        <ul>
+          <li><b>第 1 週：</b>文章底部模組、答案頁的低保真線框；5 位訂戶概念測試</li>
+          <li><b>第 2 週：</b>出處卡、各種狀態、手機版高保真稿；與編輯部確認建議問題的產生與抽檢流程</li>
+          <li><b>產出：</b>Figma 設計稿＋元件規格，交付技術評估</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="s-foot"><span>問天下 AI 問答服務提案</span><span class="s-num"></span></div>
+</section>
+
+<!-- 19 -->
+<section class="slide" data-title="延伸閱讀：完整報告">
+  <div class="s-top"><b>延伸閱讀</b>完整報告</div>
+  <h2 class="s-title">需要細節與出處時，請閱讀完整報告</h2>
+  <p class="s-lead">10 章：標竿同業深度分析、成效數據總表、外部評價、天下定位與路線圖、資料衝突清單。</p>
+  <div class="s-body">
+    <div class="chapters">
+      <a href="https://diedy-cw.github.io/20261203-新聞媒體AI問答服務/#ch1" target="_blank" rel="noopener"><span class="cn">01</span><b>摘要</b><span class="muted">五個關鍵發現</span></a>
+      <a href="https://diedy-cw.github.io/20261203-新聞媒體AI問答服務/#ch3" target="_blank" rel="noopener"><span class="cn">03</span><b>標竿同業</b><span class="muted">FT、日經、NZZ、Bloomberg、經濟學人</span></a>
+      <a href="https://diedy-cw.github.io/20261203-新聞媒體AI問答服務/#ch5" target="_blank" rel="noopener"><span class="cn">05</span><b>入口設計</b><span class="muted">入口、破冰、出處呈現、推廣</span></a>
+      <a href="https://diedy-cw.github.io/20261203-新聞媒體AI問答服務/#ch6" target="_blank" rel="noopener"><span class="cn">06</span><b>成效與評價</b><span class="muted">數據總表、外部評價、受眾態度</span></a>
+      <a href="https://diedy-cw.github.io/20261203-新聞媒體AI問答服務/#ch7" target="_blank" rel="noopener"><span class="cn">07</span><b>天下定位</b><span class="muted">使用者、選項、設計建議、路線圖</span></a>
+    </div>
+    <div class="card fill" style="margin-top:.4em">
+      <p><b>完整報告網址</b></p>
+      <p class="url"><a href="https://diedy-cw.github.io/20261203-新聞媒體AI問答服務/" target="_blank" rel="noopener">https://diedy-cw.github.io/20261203-新聞媒體AI問答服務/</a></p>
+    </div>
+    <p class="note">研究日期 2026-12-03。資料蒐集與整理由 AI（Claude）協作完成，各項事實請以原始來源為準。</p>
+  </div>
+  <div class="s-foot"><span>問天下 AI 問答服務提案</span><span class="s-num"></span></div>
+</section>
+
+</div>
+</div>
+
+<div class="progress" aria-hidden="true"></div>
+<nav class="bar" aria-label="簡報控制">
+  <button class="ctl" id="ov" type="button">全部頁面</button>
+  <button class="ctl" id="prev" type="button">上一頁</button>
+  <span class="count" aria-live="polite"></span>
+  <button class="ctl" id="next" type="button">下一頁</button>
+  <span class="hint">鍵盤左右鍵翻頁，按 O 看全部頁面</span>
+  <span class="spacer"></span>
+  <a class="ctl" href="https://diedy-cw.github.io/20261203-新聞媒體AI問答服務/" target="_blank" rel="noopener">閱讀完整報告</a>
+</nav>
+<div class="overview" role="dialog" aria-label="全部頁面">
+  <h2>全部頁面</h2>
+  <div class="ov-grid"></div>
+</div>
+
+<script>
+(function () {
+  var deck = document.getElementById('deck');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var count = document.querySelector('.count');
+  var progress = document.querySelector('.progress');
+  var prevBtn = document.getElementById('prev');
+  var nextBtn = document.getElementById('next');
+  var ov = document.querySelector('.overview');
+  var ovGrid = document.querySelector('.ov-grid');
+  var n = slides.length, cur = 0;
+
+  slides.forEach(function (s, i) {
+    var num = s.querySelector('.s-num');
+    if (num) num.textContent = (i + 1) + ' / ' + n;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = '<span class="on">' + (i + 1) + '</span><span></span>';
+    b.lastChild.textContent = s.dataset.title;
+    b.addEventListener('click', function () { closeOv(); go(i); });
+    ovGrid.appendChild(b);
+  });
+
+  function reflow() { return document.body.classList.contains('reflow'); }
+
+  function go(i) {
+    cur = Math.max(0, Math.min(n - 1, i));
+    if (reflow()) { slides[cur].scrollIntoView(); }
+    slides.forEach(function (s, j) { s.classList.toggle('active', j === cur); });
+    count.textContent = (cur + 1) + ' / ' + n;
+    progress.style.width = ((cur + 1) / n * 100) + '%';
+    prevBtn.disabled = cur === 0;
+    nextBtn.disabled = cur === n - 1;
+    Array.prototype.forEach.call(ovGrid.children, function (b, j) { b.classList.toggle('cur', j === cur); });
+    var h = '#' + (cur + 1);
+    if (location.hash !== h) history.replaceState(null, '', h);
+  }
+
+  function fit() {
+    var w = window.innerWidth, h = window.innerHeight;
+    var narrow = w < 760 || (h < 460 && w < 1000);
+    document.body.classList.toggle('reflow', narrow);
+    if (narrow) { deck.style.transform = ''; return; }
+    var bar = 52, s = Math.min(w / 1280, (h - bar) / 720);
+    deck.style.transform = 'scale(' + s + ') translate(-50%, -50%)';
+  }
+
+  function openOv() { ov.classList.add('open'); var c = ovGrid.children[cur]; if (c) c.focus(); }
+  function closeOv() { ov.classList.remove('open'); }
+
+  prevBtn.addEventListener('click', function () { go(cur - 1); });
+  nextBtn.addEventListener('click', function () { go(cur + 1); });
+  document.getElementById('ov').addEventListener('click', function () { ov.classList.contains('open') ? closeOv() : openOv(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key;
+    if (k === 'o' || k === 'O') { ov.classList.contains('open') ? closeOv() : openOv(); return; }
+    if (k === 'Escape') { closeOv(); return; }
+    if (ov.classList.contains('open') || reflow()) return;
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ') { e.preventDefault(); go(cur + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(cur - 1); }
+    else if (k === 'Home') { go(0); }
+    else if (k === 'End') { go(n - 1); }
+  });
+
+  var tx = null, ty = null;
+  document.querySelector('.stage').addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  document.querySelector('.stage').addEventListener('touchend', function (e) {
+    if (tx === null || reflow()) return;
+    var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1));
+    tx = null;
+  });
+
+  window.addEventListener('resize', fit);
+  window.addEventListener('hashchange', function () { var i = parseInt(location.hash.slice(1), 10); if (i) go(i - 1); });
+
+  fit();
+  var start = parseInt(location.hash.slice(1), 10);
+  go(start ? start - 1 : 0);
+  if (reflow() && !start) window.scrollTo(0, 0);
+})();
+</script>
+</body>
+</html>
