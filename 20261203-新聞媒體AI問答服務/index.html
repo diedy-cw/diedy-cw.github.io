@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新聞媒體 AI 問答服務研究</title>
+<meta name="description" content="新聞媒體 AI 問答服務研究：以 FT、日經、NZZ、Bloomberg、經濟學人為標竿，整理服務定位、入口設計、成效數據與評價，並提出天下雜誌「訂戶專屬的商管與產業脈絡研究助理」定位建議。2026-12-03。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#D60C18;--red-dark:#9D0505;--red-faded:#FEEBEC;--ink:#1A1A1A;--gray-dark:#48545D;--gray:#939EA7;--gray-bright:#D3D5D7;--gray-pastel:#EEEEEE;--gray-faded:#F7F7F7;--blue:#003A9F;
+--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Roboto",sans-serif;--en:"Roboto","Helvetica Neue",Arial,sans-serif;--header-h:56px;--side-w:280px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 16px)}
+body{margin:0;font:17px/1.8 var(--sans);color:var(--ink);background:var(--gray-faded);-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.site-header{position:sticky;top:0;z-index:20;height:var(--header-h);background:#fff;border-bottom:1px solid var(--gray-pastel);display:flex;align-items:center;gap:12px;padding:0 20px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:700;white-space:nowrap}
+.brand::before{content:"";width:4px;height:22px;background:var(--red)}
+.brand:hover{text-decoration:none}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{padding:6px 10px;border-radius:4px;font-size:14px;color:var(--gray-dark);white-space:nowrap}
+.tabs a.on{color:var(--red);background:var(--red-faded);text-decoration:none}
+.btn{font:inherit;font-size:14px;border:1px solid var(--gray-bright);background:#fff;color:var(--ink);border-radius:4px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--gray-dark);text-decoration:none}
+.btn.primary{background:var(--red);color:#fff;border-color:var(--red)}
+.btn.primary:hover{background:var(--red-dark)}
+.toc-toggle{display:none}
+.progress{position:absolute;left:0;bottom:-1px;height:3px;background:var(--red);width:0}
+.layout{display:grid;grid-template-columns:var(--side-w) minmax(0,1fr);max-width:1280px;margin:0 auto}
+.sidebar{position:sticky;top:var(--header-h);height:calc(100vh - var(--header-h));overflow-y:auto;padding:24px 16px 40px 20px;font-size:14px;line-height:1.55}
+.sidebar ul{list-style:none;margin:0;padding:0}
+.sidebar>ul>li{margin:0 0 8px}
+.sidebar>ul>li>a{font-weight:700;color:var(--ink)}
+.sidebar ul ul{margin:4px 0 0 0;padding-left:12px;border-left:1px solid var(--gray-bright)}
+.sidebar ul ul a{display:block;padding:2px 0;color:var(--gray-dark)}
+.sidebar a.on{color:var(--red)}
+main{background:#fff;padding:clamp(24px,4vw,56px) clamp(18px,5vw,64px) 80px;min-width:0}
+.cover{border-bottom:1px solid var(--gray-pastel);padding-bottom:32px;margin-bottom:16px}
+.eyebrow{color:var(--red);font-weight:500;letter-spacing:.06em;font-size:14px;margin:0 0 12px}
+h1.title{font-size:clamp(30px,5vw,44px);line-height:1.25;margin:0 0 12px;font-weight:900;letter-spacing:-.01em}
+.cover-sub{font-size:19px;color:var(--gray-dark);margin:0 0 20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;color:var(--gray-dark);margin-bottom:20px}
+.meta b{color:var(--ink);font-weight:500;margin-right:6px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px}
+.quick{display:block;border:1px solid var(--gray-bright);border-left:4px solid var(--red);border-radius:4px;padding:14px 18px;margin:20px 0 0;color:var(--ink);max-width:640px}
+.quick:hover{text-decoration:none;border-color:var(--gray-dark)}
+.quick b{display:block;font-size:17px}.quick span{font-size:14px;color:var(--gray-dark)}
+.chapter{max-width:880px;padding-top:24px}
+h2.h1{font-size:28px;line-height:1.35;margin:32px 0 16px;padding-top:12px;border-top:3px solid var(--red);font-weight:700}
+h3.h2{font-size:21px;line-height:1.45;margin:32px 0 10px;font-weight:700}
+h4.h3{font-size:17px;margin:22px 0 6px;color:var(--gray-dark)}
+.anchor{color:inherit}.anchor:hover{text-decoration:none;color:var(--red)}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:1.4em}li{margin:6px 0}
+.table-wrap{overflow-x:auto;margin:12px 0 20px;border:1px solid var(--gray-pastel);border-radius:4px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.6}
+.table-wrap.wide table{min-width:760px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--gray-pastel)}
+th{background:var(--gray-dark);color:#fff;font-weight:500;position:sticky;top:0}
+tbody tr:nth-child(even){background:var(--gray-faded)}
+td:first-child{font-weight:700}
+.callout{background:var(--red-faded);border-left:4px solid var(--red);padding:16px 20px;border-radius:0 4px 4px 0;margin:18px 0 22px}
+.callout p{margin:0 0 6px}.callout-title{color:var(--red-dark);font-weight:700}
+.note{font-size:14px;color:var(--gray-dark);background:var(--gray-faded);padding:10px 14px;border-radius:4px}
+.sources{font-size:14.5px}
+footer.foot{max-width:880px;margin-top:48px;padding-top:16px;border-top:1px solid var(--gray-pastel);font-size:13px;color:var(--gray-dark)}
+.scrim{display:none}
+@media (max-width:980px){
+ .layout{grid-template-columns:minmax(0,1fr)}
+ .toc-toggle{display:inline-block}
+ .tabs{display:none}
+ .sidebar{position:fixed;top:var(--header-h);left:0;bottom:0;width:min(320px,86vw);background:#fff;z-index:30;transform:translateX(-100%);transition:transform .2s;border-right:1px solid var(--gray-pastel);height:auto}
+ body.toc-open .sidebar{transform:none}
+ body.toc-open .scrim{display:block;position:fixed;inset:var(--header-h) 0 0 0;background:rgba(26,26,26,.35);z-index:25}
+ .hide-sm{display:none}
+}
+@media print{.site-header,.sidebar,.scrim{display:none}.layout{display:block}main{padding:0}th{position:static}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <button class="btn toc-toggle" type="button" aria-expanded="false" aria-controls="sidebar">目錄</button>
+  <a class="brand" href="#top">新聞媒體 AI 問答服務研究</a>
+  <nav class="tabs" aria-label="章節"><a href="#ch1" data-id="ch1">摘要</a><a href="#ch2" data-id="ch2">範圍與方法</a><a href="#ch3" data-id="ch3">標竿同業</a><a href="#ch4" data-id="ch4">其他案例</a><a href="#ch5" data-id="ch5">入口設計</a><a href="#ch6" data-id="ch6">成效與評價</a><a href="#ch7" data-id="ch7">天下定位</a><a href="#ch8" data-id="ch8">風險</a><a href="#ch9" data-id="ch9">資料衝突</a><a href="#ch10" data-id="ch10">來源</a></nav>
+  <a class="btn primary" href="slides.html">簡報版</a>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="目錄"><ul><li><a href="#ch1" data-id="ch1">1. Executive Summary</a></li><li><a href="#ch2" data-id="ch2">2. 研究範圍、標竿挑選與資料可信度</a><ul><li><a href="#ch2-1" data-id="ch2-1">2.1 標竿同業的挑選標準</a></li><li><a href="#ch2-2" data-id="ch2-2">2.2 資料可信度標示</a></li></ul></li><li><a href="#ch3" data-id="ch3">3. 標竿同業深度分析</a><ul><li><a href="#ch3-1" data-id="ch3-1">3.1 Financial Times｜Ask FT</a></li><li><a href="#ch3-2" data-id="ch3-2">3.2 日本經濟新聞｜Ask! NIKKEI（＋AI リサーチ、NIKKEI KAI）</a></li><li><a href="#ch3-3" data-id="ch3-3">3.3 Neue Zürcher Zeitung（NZZ）｜FragNZZ</a></li><li><a href="#ch3-4" data-id="ch3-4">3.4 Bloomberg｜站內 AI 搜尋＋Terminal ASKB</a></li><li><a href="#ch3-5" data-id="ch3-5">3.5 The Economist｜AI Lab、EIU Viewpoint、ChatGPT App</a></li><li><a href="#ch3-6" data-id="ch3-6">3.6 五家標竿對照</a></li><li><a href="#ch3-7" data-id="ch3-7">3.7 從標竿同業歸納的六個原則</a></li></ul></li><li><a href="#ch4" data-id="ch4">4. 其他類型案例與台灣市場</a><ul><li><a href="#ch4-1" data-id="ch4-1">4.1 台灣市場現況（截至 2026 年 12 月）</a></li></ul></li><li><a href="#ch5" data-id="ch5">5. 產品路徑、入口與功能提醒設計</a><ul><li><a href="#ch5-1" data-id="ch5-1">5.1 入口：放在讀者已經有疑問的地方</a></li><li><a href="#ch5-2" data-id="ch5-2">5.2 破冰：建議問題是使用量的主要來源</a></li><li><a href="#ch5-3" data-id="ch5-3">5.3 答案與出處的呈現</a></li><li><a href="#ch5-4" data-id="ch5-4">5.4 上線與推廣</a></li></ul></li><li><a href="#ch6" data-id="ch6">6. 成效數據與服務評價</a><ul><li><a href="#ch6-1" data-id="ch6-1">6.1 成效數據總表（標竿同業優先）</a></li><li><a href="#ch6-2" data-id="ch6-2">6.2 從數據看出的五個規律</a></li><li><a href="#ch6-3" data-id="ch6-3">6.3 外部評價</a></li><li><a href="#ch6-4" data-id="ch6-4">6.4 給天下的評估框架</a></li></ul></li><li><a href="#ch7" data-id="ch7">7. 天下雜誌的定位與產品建議</a><ul><li><a href="#ch7-1" data-id="ch7-1">7.1 天下的籌碼</a></li><li><a href="#ch7-2" data-id="ch7-2">7.2 目標使用者與場景</a></li><li><a href="#ch7-3" data-id="ch7-3">7.3 定位選項比較</a></li><li><a href="#ch7-4" data-id="ch7-4">7.4 產品設計建議</a></li><li><a href="#ch7-5" data-id="ch7-5">7.5 分階段路線圖</a></li><li><a href="#ch7-6" data-id="ch7-6">7.6 自建或外購</a></li></ul></li><li><a href="#ch8" data-id="ch8">8. 主要風險</a></li><li><a href="#ch9" data-id="ch9">9. 資料衝突與待確認事項</a></li><li><a href="#ch10" data-id="ch10">10. 主要參考來源</a></li></ul></aside>
+  <div class="scrim"></div>
+  <main id="top">
+    <section class="cover">
+      <p class="eyebrow">天下雜誌數位產品・研究報告｜第 3 版（標竿同業加強版）</p>
+      <h1 class="title">新聞媒體 AI 問答服務研究</h1>
+      <p class="cover-sub">服務定位、使用路徑、成效數據與評價，以及天下雜誌的定位建議</p>
+      <div class="meta"><span><b>研究日期</b>2026-12-03</span><span><b>標竿同業</b>FT・日經・NZZ・Bloomberg・經濟學人</span><span><b>建議定位</b>天下訂戶專屬的商管與產業脈絡研究助理</span></div>
+      <div class="cta-row">
+        <a class="btn" href="2026-12-03-新聞媒體AI問答-研究報告.docx" download>下載 Word 報告</a>
+        <a class="btn" href="2026-12-03-新聞媒體AI問答-提案簡報.pptx" download>下載 PowerPoint 簡報</a>
+      </div>
+      <a class="quick" href="slides.html"><b>時間有限？先看提案簡報</b><span>定位、標竿同業、使用路徑、畫面線框與路線圖，約 10 分鐘看完；適合設計啟動會議使用。</span></a>
+    </section>
+    <section class="chapter" id="ch1"><h2 class="h1"><a class="anchor" href="#ch1">1. Executive Summary</a></h2>
+<p><b>結論：天下雜誌適合做 AI 問答服務，定位為「天下訂戶專屬的商管與產業脈絡研究助理」。</b>這個定位最接近《金融時報》Ask FT、《日本經濟新聞》Ask! NIKKEI、瑞士《新蘇黎世報》FragNZZ、Bloomberg 與《經濟學人》的做法：服務放在付費牆後、只用自家內容回答、主打「把一件事的來龍去脈講清楚，並能回溯原文」。</p>
+<h4 class="h3">五個關鍵發現</h4>
+<ol><li><b>最接近的五家標竿同業都把 AI 問答當作訂閱權益，而不是流量工具。</b>Ask FT 只給企業方案 FT Professional；Ask! NIKKEI 只給付費會員；FragNZZ 只給 NZZ Pro 與含數位權限的訂戶；Bloomberg 把最強的 AI 放在 Terminal；《經濟學人》的 AI 問答放在 B2B 的 EIU。</li><li><b>標竿同業正從「問文章」走向「問文章＋問數據」。</b>FT 讀者希望 Ask FT 能查到更多經濟與財務數據；日經 2026 年 5 月在企業分析平台推出「AI リサーチ」，結合報導與 6.5 萬筆以上的統計資料；Bloomberg 的 ASKB 能產生圖表。天下的《2000 大企業調查》正好補上這塊。</li><li><b>入口設計的共識：放在讀者已經有疑問的地方，並用建議問題破冰。</b>日經在文章底部放 4 個建議問題（2 題基礎、2 題延伸）；FT 執行長表示，加入「你可以這樣問」的提示後參與度明顯提升。</li><li><b>使用數據呈現「少數人用、但用的人價值高」。</b>Business Insider 的 AI 搜尋約只有 1% 讀者使用；Bloomberg 改版後站內搜尋使用與點擊各增加 15%；TIME 的使用者回訪機率高 139%。這些多是重度讀者自我選擇的結果，需要 A/B 測試確認因果。</li><li><b>外部評價集中在正確性與時效。</b>Ask FT 曾把已退選的候選人列為參選人、華郵的 bot 曾答錯現任美國總統。通用 AI 回答新聞問題時 45% 有重大問題（EBU／BBC），這反而是媒體自建可信服務的理由。</li></ol>
+<aside class="callout"><p class="callout-title">這一版調整了什麼</p><p>依「訂戶專屬的商管與產業脈絡研究助理」定位，挑出 5 家最接近的標竿同業（第 3 章），逐家分析定位、資料、入口、答案設計、成效與對天下的啟示，並在各章表格中排在最前面。</p><p>新增 2026 年的最新資料：日經 AI リサーチ、NIKKEI KAI、Bloomberg ASKB、FragNZZ 細節、《經濟學人》ChatGPT App 與 Insider 經驗。</p><p>另附提案簡報（含畫面設計方向與線框），供設計啟動使用。</p></aside>
+</section>
+<section class="chapter" id="ch2"><h2 class="h1"><a class="anchor" href="#ch2">2. 研究範圍、標竿挑選與資料可信度</a></h2>
+<p>本研究聚焦「媒體自營、只用自家內容回答」的 AI 問答服務：讀者以自然語言查詢、可以追問，並能開啟答案依據的文章、即時新聞頁與影片。</p>
+<h3 class="h2" id="ch2-1"><a class="anchor" href="#ch2-1">2.1 標竿同業的挑選標準</a></h3>
+<p>依天下的定位，以下列五個條件挑選「最接近的同業」，符合越多排名越前：</p>
+<div class="table-wrap wide"><table><colgroup><col style="width:22.9%"><col style="width:33.3%"><col style="width:7.3%"><col style="width:7.3%"><col style="width:7.3%"><col style="width:10.4%"><col style="width:11.5%"></colgroup><thead><tr><th>條件</th><th>說明</th><th>FT</th><th>日經</th><th>NZZ</th><th>Bloomberg</th><th>經濟學人</th></tr></thead><tbody><tr><td>商管財經為核心</td><td>主要讀者是企業主管、專業人士、投資人</td><td>●</td><td>●</td><td>◐</td><td>●</td><td>●</td></tr><tr><td>訂閱制，AI 問答限付費</td><td>AI 功能是訂閱權益</td><td>●</td><td>●</td><td>●</td><td>●</td><td>◐</td></tr><tr><td>研究／脈絡型場景</td><td>幫讀者理解來龍去脈，而非即時快訊</td><td>●</td><td>●</td><td>●</td><td>◐</td><td>●</td></tr><tr><td>有結構化資料或企業資料</td><td>可結合排行、財務、統計資料</td><td>◐</td><td>●</td><td>○</td><td>●</td><td>●</td></tr><tr><td>雜誌／深度報導品牌</td><td>深度分析是品牌核心</td><td>◐</td><td>◐</td><td>●</td><td>◐</td><td>●</td></tr></tbody></table></div>
+<p class="note">● 符合　◐ 部分符合　○ 不符合。NZZ 是綜合報紙，但以高品質深度報導與 Pro 方案著稱，因此納入。</p>
+<h3 class="h2" id="ch2-2"><a class="anchor" href="#ch2-2">2.2 資料可信度標示</a></h3>
+<div class="table-wrap"><table><colgroup><col style="width:11.1%"><col style="width:50.0%"><col style="width:38.9%"></colgroup><thead><tr><th>可信度</th><th>來源類型</th><th>解讀方式</th></tr></thead><tbody><tr><td>高</td><td>第三方研究（路透新聞研究所、EBU／BBC、Tow Center）</td><td>有公開方法論</td></tr><tr><td>中高</td><td>媒體具名主管在公開場合的發言、官方新聞稿</td><td>數字真實，但會挑選有利指標</td></tr><tr><td>中</td><td>技術廠商公布（Taboola、Arc XP）</td><td>可能是最佳案例，保守看待</td></tr><tr><td>低</td><td>二手資料（作品集、整理型網站）</td><td>僅作參考</td></tr></tbody></table></div>
+</section>
+<section class="chapter" id="ch3"><h2 class="h1"><a class="anchor" href="#ch3">3. 標竿同業深度分析</a></h2>
+<p>以下五家最接近天下的定位。每家依「定位與讀者、資料範圍、入口與權限、答案設計、成效與評價、對天下的啟示」六個面向分析。</p>
+<h3 class="h2" id="ch3-1"><a class="anchor" href="#ch3-1">3.1 Financial Times｜Ask FT</a></h3>
+<div class="table-wrap"><table><colgroup><col style="width:17.8%"><col style="width:82.2%"></colgroup><thead><tr><th>面向</th><th>內容</th></tr></thead><tbody><tr><td>定位與讀者</td><td>企業方案 FT Professional 的研究工具，讓企業客戶「得到值得信任的商業問題答案」。使用者以金融、顧問、法律業為主，常用於追蹤議題發展、準備會議與報告。</td></tr><tr><td>時程</td><td>2024/3 先給 500 位隨機挑選的活躍企業用戶測試；2025/4 開放給所有 FT Professional 用戶。</td></tr><tr><td>資料範圍</td><td>2004 年以來的 FT 報導；以語意相近的段落產生答案並附出處；模型使用 Anthropic Claude。</td></tr><tr><td>入口</td><td>最初是獨立介面，下一步是嵌入 App 與自然的閱讀路徑；搜尋與主題頁是主要情境入口。後來加入建議問題。</td></tr><tr><td>答案設計</td><td>行內註腳＋可展開的來源預覽抽屜、作者頭像與主題標籤、可設定日期區間、子標題與可收合段落。刻意不回答高度量化的問題；FT 團隊表示讀者重視「坦白說沒有答案」。</td></tr><tr><td>成效（可信度）</td><td>使用者會回頭核對引用來源，和一般生成式搜尋使用者相反（中高）；Ask FT「仍不是讀者使用 FT 的主要方式」（中高）；改版後 82% 採用率、三分之一使用者一週內回訪（低，設計師作品集）。</td></tr><tr><td>評價與問題</td><td>早期曾把已退選的 Nikki Haley 列為 2024 候選人；GIJN 實測問「Tesla 2024 年賣出幾輛車」無法作答；測試期回應 20～30 秒，影響信任。</td></tr><tr><td>對天下的啟示</td><td>①「企業團體授權」就是天下版的 FT Professional，可作為 Pro 版的載體；② FT 讀者想要更多經濟與財務數據，而天下有 2000 大資料可補；③ 日期區間篩選、坦白拒答，都是商管讀者在意的設計。</td></tr></tbody></table></div>
+<h3 class="h2" id="ch3-2"><a class="anchor" href="#ch3-2">3.2 日本經濟新聞｜Ask! NIKKEI（＋AI リサーチ、NIKKEI KAI）</a></h3>
+<div class="table-wrap"><table><colgroup><col style="width:17.8%"><col style="width:82.2%"></colgroup><thead><tr><th>面向</th><th>內容</th></tr></thead><tbody><tr><td>定位與讀者</td><td>「幫讀者看懂新聞」。官方列出的用途包括工作資料製作、投資用的市場與產業分析、求職與轉職準備。只開放給付費會員（日經電子版付費會員超過 100 萬人）。</td></tr><tr><td>時程</td><td>2025/3 以 β 版推出；同年獲日本新聞協會新聞技術獎；之後整合進搜尋畫面。</td></tr><tr><td>資料範圍</td><td>只用日經擁有著作權的文章；因著作權與受訪者共有，專訪稿被排除；路透研究所訪談時以 2020 年後、多為近 18 個月的文章為主。</td></tr><tr><td>入口</td><td>文章底部 4 個建議問題（2 題用語與背景、2 題拓展視野），也可自由輸入；搜尋畫面依當天熱門新聞每日更新建議問題；App 為主要使用管道。訂閱推廣頁把它列為會員權益，並推出「2 個月免費體驗」促銷。</td></tr><tr><td>功能</td><td>文章摘要、解答疑問，以及「特定企業的新聞時間軸整理」。答案附引用文章連結，並搭配照片與圖表。</td></tr><tr><td>技術選擇</td><td>通用模型處理日文檢索不夠好，自建檢索模型並重做三到四次；提示詞禁止使用檢索文章以外的知識，找不到就不回答。</td></tr><tr><td>成效</td><td>未公布數字。工程經理鈴木洋介表示，它是吸引與留住訂戶「非常重要的工具」，多數人透過手機 App 使用。</td></tr><tr><td>B2B 延伸</td><td>2026/5 在企業分析平台「日経バリューサーチ」推出「AI リサーチ」：只用日經報導與 6.5 萬筆以上的經濟、產業統計資料回答，每個答案附出處，可比較多家企業的財務指標並追問。2026/6 法人生成式 AI 服務 NIKKEI KAI 與 NTT Data 簽訂銷售合作。</td></tr><tr><td>對天下的啟示</td><td>①最值得直接參考：文章底部「2＋2」建議問題；②「企業新聞時間軸」對應天下讀者最常見的需求；③ AI リサーチ＝「報導＋結構化資料」的完整樣板，可對應「天下報導＋2000 大資料」；④資料匯入前先處理專訪與授權稿的版權。</td></tr></tbody></table></div>
+<h3 class="h2" id="ch3-3"><a class="anchor" href="#ch3-3">3.3 Neue Zürcher Zeitung（NZZ）｜FragNZZ</a></h3>
+<div class="table-wrap"><table><colgroup><col style="width:17.8%"><col style="width:82.2%"></colgroup><thead><tr><th>面向</th><th>內容</th></tr></thead><tbody><tr><td>定位與讀者</td><td>給訂戶「通往高品質新聞的新入口」。NZZ 稱自己是第一家讓新聞內容「可以對話」的瑞士媒體。</td></tr><tr><td>時程與權限</td><td>2026/10/7 推出 beta；只開放給 NZZ Pro 訂戶，以及含數位權限的紙本或電子報訂戶。</td></tr><tr><td>資料範圍</td><td>只用已刊出的編輯內容；目前回溯到 2018 年，計畫擴大到 1997 年 nzz.ch 上線以來的全部線上文章。</td></tr><tr><td>入口</td><td>內建在 NZZ App 與 nzz.ch；App 版本更新說明中標示「測試中，Pro 訂戶專屬」。</td></tr><tr><td>功能</td><td>問時事、問「某位記者寫過的報導」、請它解釋議題背景；答案附可核對的出處，並提醒 AI 答案可能有錯。</td></tr><tr><td>成效</td><td>尚未公布；表示會依測試期回饋持續調整。</td></tr><tr><td>對天下的啟示</td><td>①用高階方案（Pro）限定，形成升級誘因；②「問某位作者」很適合天下的主筆與資深記者，可做出「作者觀點」差異化；③先用近幾年資料上線，再逐步擴大檔案庫。</td></tr></tbody></table></div>
+<h3 class="h2" id="ch3-4"><a class="anchor" href="#ch3-4">3.4 Bloomberg｜站內 AI 搜尋＋Terminal ASKB</a></h3>
+<div class="table-wrap"><table><colgroup><col style="width:17.8%"><col style="width:82.2%"></colgroup><thead><tr><th>面向</th><th>內容</th></tr></thead><tbody><tr><td>定位</td><td>兩層策略：消費者訂閱網站用 AI 改善搜尋與摘要，留住訂戶；Terminal（B2B）則提供能分析資料的 AI 代理。</td></tr><tr><td>消費者端</td><td>2025 年改版站內搜尋，約一個月後搜尋使用人數與點擊率各增加 15%；文章頂部提供經人工審核的 AI 摘要。COO Julia Beizer 表示，高品質新聞的「規模時代」早已結束，因此投資在讓讀者更黏的產品功能。付費訂戶約 67～70 萬。</td></tr><tr><td>B2B 端</td><td>2025/1 在 Terminal 推出新聞三點摘要；2025 年推出文件搜尋與分析；2026/2 推出 ASKB，可用自然語言提問、產生附註解的圖表與表格，並產生進階分析程式碼。</td></tr><tr><td>評價</td><td>執行長 Karen Saltser 反對把內容低價授權給外部 AI，傾向把讀者留在自家平台（第二份報告引述）；負責任 AI 團隊發現，單純外掛 RAG 的模型反而更常回答危險問題（第二份報告引述）。</td></tr><tr><td>對天下的啟示</td><td>①先把「站內搜尋」做好就有可衡量的效益；②數據題用圖表呈現，比文字更可信；③個人訂戶與企業客戶可以有不同深度的 AI 功能。</td></tr></tbody></table></div>
+<h3 class="h2" id="ch3-5"><a class="anchor" href="#ch3-5">3.5 The Economist｜AI Lab、EIU Viewpoint、ChatGPT App</a></h3>
+<div class="table-wrap"><table><colgroup><col style="width:17.8%"><col style="width:82.2%"></colgroup><thead><tr><th>面向</th><th>內容</th></tr></thead><tbody><tr><td>定位</td><td>「沒有人想讀 AI 寫的《經濟學人》」——AI 只用於研究、工作流程與工具型功能。2025 年春天成立 AI Lab，探索訂戶與內容互動的新方式。</td></tr><tr><td>產品</td><td>2025/10 測試讓訂戶「詢問並質疑文章論點」的聊天機器人原型；B2B 的 EIU 在 2025 年底推出 Viewpoint AI 搜尋與摘要；2026/5 推出 ChatGPT App「The Economist – Graphs」，先只提供美國民調資料，目的是了解聊天機器人上的讀者。</td></tr><tr><td>權限</td><td>核心文章仍在付費牆後；目前沒有和 OpenAI 等 AI 公司簽內容授權。</td></tr><tr><td>相關經驗</td><td>訂戶專屬影音 Insider 推出後，75% 訂戶用過、90% 知道它；產品經理的心得是「方便是養成習慣的關鍵」。</td></tr><tr><td>對天下的啟示</td><td>①天下持有《經濟學人》中文授權內容，需先確認授權是否涵蓋 AI 檢索與摘要；②「質疑論點」的互動適合天下的評論與觀點文章；③新權益要有大量站內曝光，讀者才會知道並養成習慣。</td></tr></tbody></table></div>
+<h3 class="h2" id="ch3-6"><a class="anchor" href="#ch3-6">3.6 五家標竿對照</a></h3>
+<div class="table-wrap wide"><table><colgroup><col style="width:13.4%"><col style="width:13.4%"><col style="width:15.5%"><col style="width:12.4%"><col style="width:14.4%"><col style="width:14.4%"><col style="width:16.5%"></colgroup><thead><tr><th>面向</th><th>FT</th><th>日經</th><th>NZZ</th><th>Bloomberg</th><th>經濟學人</th><th>天下（建議）</th></tr></thead><tbody><tr><td>服務</td><td>Ask FT</td><td>Ask! NIKKEI<br>AI リサーチ</td><td>FragNZZ</td><td>站內 AI 搜尋<br>ASKB</td><td>AI Lab 原型<br>EIU Viewpoint</td><td>問天下（暫名）</td></tr><tr><td>權限</td><td>企業方案</td><td>付費會員</td><td>Pro 方案</td><td>訂戶／Terminal</td><td>B2B 為主</td><td>訂戶＋團體授權 Pro</td></tr><tr><td>資料</td><td>2004 年起報導</td><td>報導＋6.5 萬筆統計</td><td>2018 年起報導</td><td>報導＋市場資料</td><td>報導＋EIU 分析</td><td>報導＋2000 大＋影音</td></tr><tr><td>主要入口</td><td>搜尋、主題頁、App</td><td>文章底部、搜尋、App</td><td>App、網站</td><td>搜尋、文章頂部</td><td>B2B 平台</td><td>文章底部、搜尋、特刊</td></tr><tr><td>建議問題</td><td>有（後加）</td><td>有（2＋2）</td><td>未公開</td><td>—</td><td>—</td><td>有（2＋2）</td></tr><tr><td>數據題</td><td>刻意不答</td><td>結構化資料回答</td><td>—</td><td>圖表回答</td><td>—</td><td>走 2000 大資料庫</td></tr><tr><td>公開成效</td><td>有部分</td><td>無數字</td><td>無</td><td>+15% 搜尋使用</td><td>無</td><td>—</td></tr></tbody></table></div>
+<h3 class="h2" id="ch3-7"><a class="anchor" href="#ch3-7">3.7 從標竿同業歸納的六個原則</a></h3>
+<ol><li><b>放在付費牆後，當作訂閱權益行銷。</b>日經把它列進訂閱推廣頁並做免費體驗；NZZ 用它強化 Pro 方案。</li><li><b>只用自家內容，找不到就不答。</b>五家都這樣做；FT 的經驗是讀者反而欣賞坦白。</li><li><b>建議問題是必備元件。</b>日經 2＋2、FT 後來加入提示，都是為了解決「不知道要問什麼」。</li><li><b>數據要走結構化資料。</b>FT 不答量化題、日經與 Bloomberg 用資料庫與圖表回答。</li><li><b>嵌入既有閱讀路徑，而不是另開一個孤島。</b>FT 的下一步就是嵌入 App 與自然閱讀路徑。</li><li><b>先窄後寬。</b>FT 從 500 人測試、NZZ 從 2018 年資料開始，都是先小範圍驗證品質。</li></ol>
+</section>
+<section class="chapter" id="ch4"><h2 class="h1"><a class="anchor" href="#ch4">4. 其他類型案例與台灣市場</a></h2>
+<p>除了標竿同業，以下案例在入口、規模與營運上也有參考價值。依與天下定位的接近程度排序。</p>
+<div class="table-wrap wide"><table><colgroup><col style="width:16.0%"><col style="width:20.0%"><col style="width:24.0%"><col style="width:14.0%"><col style="width:26.0%"></colgroup><thead><tr><th>類型</th><th>代表服務</th><th>服務重點</th><th>權限與營收</th><th>與天下的關聯</th></tr></thead><tbody><tr><td>商業媒體的站內搜尋</td><td>Business Insider AI 搜尋</td><td>三點摘要＋文章，封閉只用自家內容</td><td>免費</td><td>提醒「使用率可能只有 1%」，要設合理期待</td></tr><tr><td>檔案庫探索</td><td>TIME AI Agent</td><td>百年檔案、摘要、語音簡報、13 種語言</td><td>免費，參與度工具</td><td>雜誌品牌活化檔案庫的做法；浮動框被批評</td></tr><tr><td>綜合新聞問答</td><td>Ask The Post AI（華郵）</td><td>2016 年以來報導，疊加在站內搜尋上</td><td>免費</td><td>累積「數千萬」次提問；技術已由 Arc XP 對外銷售</td></tr><tr><td>即時／影音</td><td>Ask Sky News</td><td>答案可連到文章、即時新聞頁與影片</td><td>免費</td><td>影音與即時頁出處卡的參考</td></tr><tr><td>事件型 bot</td><td>Aftonbladet 選舉 bot、Rappler Rai</td><td>選舉、即時查證</td><td>需登入／拉 App</td><td>特刊 bot 的參考；用登入換會員資料</td></tr><tr><td>外包、靠廣告</td><td>Taboola DeeperDive</td><td>免費答案引擎，答案頁插廣告</td><td>免費</td><td>不建議天下走這條路，但其數據可作參考</td></tr></tbody></table></div>
+<h3 class="h2" id="ch4-1"><a class="anchor" href="#ch4-1">4.1 台灣市場現況（截至 2026 年 12 月）</a></h3>
+<div class="table-wrap wide"><table><colgroup><col style="width:14.4%"><col style="width:20.0%"><col style="width:12.2%"><col style="width:33.3%"><col style="width:20.0%"></colgroup><thead><tr><th>媒體</th><th>服務</th><th>推出</th><th>重點</th><th>狀態</th></tr></thead><tbody><tr><td>天下雜誌</td><td>Ask AI × 2026 經濟大預測</td><td>2025/12/15</td><td>特刊 50 多篇文章問答，結論下方「推薦閱讀」導回原文；限時 72 小時全體免費</td><td>尚未看到 2027 年版</td></tr><tr><td>天下雜誌</td><td>TWA 經濟學人論壇 bot</td><td>2024</td><td>精選 60 篇文章，網頁＋LINE</td><td>技術商公布：9,000 位使用者（低可信度）</td></tr><tr><td>聯合報</td><td>AI 搜尋</td><td>2025</td><td>200～500 字事件背景＋最相關／最新新聞</td><td>營運中；使用 2 萬人次以上</td></tr><tr><td>三立</td><td>阿立導讀</td><td>2026/8/25</td><td>AI 速讀、即時問答、多元觀點</td><td>營運中</td></tr><tr><td>中央社</td><td>AskCNA／MCP 服務</td><td>2026/8/31</td><td>可信新聞查詢，強制標註出處；月費 200～300 元</td><td>營運中</td></tr><tr><td>公廣集團等</td><td>公共媒體 AI Chatbot</td><td>目標 2026 底</td><td>大眾版（免費）＋專業版</td><td>尚未看到上線公告</td></tr><tr><td>商周、遠見、今周刊</td><td>—</td><td>—</td><td>未找到面向讀者的 AI 問答</td><td>搜尋範圍有限</td></tr></tbody></table></div>
+<p class="note">台灣目前沒有商管媒體把 AI 問答做成常態的訂閱權益，這是天下的空位。</p>
+</section>
+<section class="chapter" id="ch5"><h2 class="h1"><a class="anchor" href="#ch5">5. 產品路徑、入口與功能提醒設計</a></h2>
+<h3 class="h2" id="ch5-1"><a class="anchor" href="#ch5-1">5.1 入口：放在讀者已經有疑問的地方</a></h3>
+<div class="table-wrap"><table><colgroup><col style="width:18.9%"><col style="width:28.9%"><col style="width:25.6%"><col style="width:26.7%"></colgroup><thead><tr><th>入口類型</th><th>代表案例（標竿優先）</th><th>優點</th><th>風險／注意</th></tr></thead><tbody><tr><td>文章底部建議問題</td><td>日經（2＋2）、Arc XP、DeeperDive</td><td>讀者遇到不懂的地方當場就能問</td><td>建議問題品質決定點擊率，需要維護</td></tr><tr><td>疊加在站內搜尋上</td><td>FT、日經、Bloomberg、華郵、BI</td><td>搜尋者意圖最強；不打擾閱讀</td><td>BI 經驗：使用率約等於原本搜尋的使用率</td></tr><tr><td>專屬頁面／App 分頁</td><td>FT、NZZ、Sky News、TIME</td><td>適合深度研究、多輪追問</td><td>需要額外導流</td></tr><tr><td>限時特刊入口</td><td>天下經濟大預測、TIME、Aftonbladet</td><td>話題性高、範圍小、好控制品質</td><td>生命週期短</td></tr><tr><td>全站浮動框</td><td>TIME、DeeperDive</td><td>曝光最大</td><td>被批評遮住頭條、關不掉</td></tr></tbody></table></div>
+<h3 class="h2" id="ch5-2"><a class="anchor" href="#ch5-2">5.2 破冰：建議問題是使用量的主要來源</a></h3>
+<ul><li>FT 執行長 Jon Slade：只說「什麼都可以問」對讀者幫助不大；加入「你可以這樣問」的提示後，參與度明顯提升。</li><li>日經：讀者很難從文章想出問題，因此設計預先寫好的建議問題。</li><li>Taboola（廠商自述）：建議問題的點擊率最高可達自由輸入的 6 倍；讀者最常自由輸入的竟是「hello」。</li><li>TIME：下一步要加入操作引導與更多預設提示。</li></ul>
+<h3 class="h2" id="ch5-3"><a class="anchor" href="#ch5-3">5.3 答案與出處的呈現</a></h3>
+<ul><li><b>行內註腳＋底部預覽抽屜（Ask FT）</b>：先預覽來源、確認後再跳全文。</li><li><b>引用文章＋照片與圖表（日經）</b>、<b>編號引用（NZZ）</b>。</li><li><b>連到文章、即時新聞頁與影片（Ask Sky News）</b>：影片逐字稿需標註發言者。</li><li><b>寧可不答</b>：FT、日經、華郵找不到相關報導就不產生答案；Sky News 會指出錯誤前提。</li></ul>
+<h3 class="h2" id="ch5-4"><a class="anchor" href="#ch5-4">5.4 上線與推廣</a></h3>
+<ul><li><b>分階段開放</b>：FT 先 500 人、Sky News 先 10% 網站使用者、USA Today 先 1%。</li><li><b>當作訂閱賣點</b>：日經「2 個月免費體驗」、NZZ 綁定 Pro 方案、Aftonbladet 登入才能繼續問。</li><li><b>大量站內曝光</b>：《經濟學人》Insider 靠站內多處曝光讓 90% 訂戶知道新功能。</li><li><b>明確標示 beta 與限制</b>：日經、NZZ、華郵都提醒 AI 可能出錯。</li></ul>
+</section>
+<section class="chapter" id="ch6"><h2 class="h1"><a class="anchor" href="#ch6">6. 成效數據與服務評價</a></h2>
+<h3 class="h2" id="ch6-1"><a class="anchor" href="#ch6-1">6.1 成效數據總表（標竿同業優先）</a></h3>
+<div class="table-wrap"><table><colgroup><col style="width:18.9%"><col style="width:44.4%"><col style="width:13.3%"><col style="width:23.3%"></colgroup><thead><tr><th>媒體／服務</th><th>指標與數字</th><th>時間</th><th>來源（可信度）</th></tr></thead><tbody><tr><td>Ask FT</td><td>使用者以金融、顧問、法律業為主；會回頭核對引用來源；仍非讀者使用 FT 的主要方式</td><td>2025</td><td>FT Strategies（中高）</td></tr><tr><td>Ask FT（改版後）</td><td>82% 採用率、首月週活躍 +38%、每次提問數為 MVP 的 2.5 倍、三分之一一週內回訪；測試期回應 20～30 秒</td><td>2025/4</td><td>設計師作品集（低）</td></tr><tr><td>Ask! NIKKEI</td><td>未公布數字；主管稱是吸引與留住訂戶的重要工具，多數經由 App 使用</td><td>2025/5</td><td>路透研究所訪談（中高）</td></tr><tr><td>Bloomberg 站內 AI 搜尋</td><td>改版約一個月後，搜尋使用人數 +15%、點擊率 +15%</td><td>2025/9</td><td>執行長 Saltser（中高）</td></tr><tr><td>Business Insider AI 搜尋</td><td>使用者點進文章比例約 +50%；但只有約 1% 讀者使用，一年來沒有明顯成長</td><td>2025/9</td><td>CTO Harry Hope（中高）</td></tr><tr><td>TIME AI Agent</td><td>使用者回訪機率比非使用者高 139%；停留時間約多一倍</td><td>2026/4</td><td>COO Mark Howard（中高）</td></tr><tr><td>Ask The Post AI</td><td>累積「數千萬」次提問；提問資料讓編輯部發現沒報導過的角度</td><td>2025/10</td><td>Arc XP 總裁（中高）</td></tr><tr><td>USA Today（DeeperDive）</td><td>累積超過 2,500 萬次提問，平均每週約 100 萬次</td><td>2025/9 起</td><td>公司發言人經 Digiday（中高）</td></tr><tr><td>HuffPost UK（DeeperDive）</td><td>約 17% 使用者互動；使用者停留時間為非使用者 2.6 倍；80% 對話後留在網站</td><td>2026</td><td>Taboola 案例（中）</td></tr><tr><td>DeeperDive 整體</td><td>約 700 萬月活躍使用者；約一半問題和最近 24 小時新聞有關；使用者每人營收約 3 倍</td><td>2025/12～2026/4</td><td>Taboola（中）</td></tr><tr><td>Ruhr Nachrichten</td><td>1,400 次互動、平均 50 秒、31% 點進引用文章、91% 回答成功；有讀者投訴幻覺</td><td>2024～2025</td><td>FT Strategies 經 Nieman Lab（中高）</td></tr><tr><td>Daily Maverick</td><td>測試題 78% 答對，但客服信件沒有減少</td><td>2024～2025</td><td>同上（中高）</td></tr><tr><td>Aftonbladet 選舉 bot</td><td>約 15 萬次提問；約 7.8 萬人為繼續提問而登入，約為平常 10 倍</td><td>2024/5</td><td>INMA（中高）</td></tr><tr><td>聯合報 AI 搜尋</td><td>使用超過 2 萬人次、回應超過 5 萬人次</td><td>2026</td><td>聯合報自述（中高）</td></tr></tbody></table></div>
+<p class="note">「使用者 vs. 非使用者」的比較有自我選擇偏誤：本來就投入的讀者才會主動使用。這類數字證明「AI 問答吸引到高價值讀者」，不足以證明「AI 問答讓讀者更投入」。要證明因果，需要 A/B 測試。</p>
+<h3 class="h2" id="ch6-2"><a class="anchor" href="#ch6-2">6.2 從數據看出的五個規律</a></h3>
+<ol><li><b>使用率普遍不高，但使用者價值高。</b>BI 約 1%；放在每篇文章上的 DeeperDive 最高約 17%。</li><li><b>建議問題是使用量的引擎。</b>FT、日經、Taboola、TIME 結論一致。</li><li><b>讀者常問即時、實用的問題。</b>DeeperDive 約一半問題與最近 24 小時新聞有關；路透研究顯示，讀者用聊天機器人看新聞時最常「追問」（42%），在台灣與南韓最常見的用途是「取得新聞」。</li><li><b>標竿媒體看回訪與習慣，而非觸及。</b>FT 看週活躍與一週回訪，Sky News 以重複使用為主要指標。</li><li><b>自建服務能把讀者帶回原文。</b>只有 4% 的人「總是或經常」從通用聊天機器人點回原始來源（搜尋是 19%）；Ruhr Nachrichten 有 31% 點進引用文章。</li></ol>
+<h3 class="h2" id="ch6-3"><a class="anchor" href="#ch6-3">6.3 外部評價</a></h3>
+<h4 class="h3">正確性與時效</h4>
+<ul><li><b>標竿同業也會出錯</b>：Ask FT 曾把已退選的 Nikki Haley 列為 2024 候選人；GIJN 實測 Ask FT 無法回答特定數字題。</li><li><b>其他案例</b>：Ask The Post AI 曾答錯現任美國總統；Rappler Rai 曾因更新中斷輸出過時答案（第二份報告引述）。</li><li><b>Sky News 測出的錯誤類型</b>：接受錯誤前提、相關度優先於時效、時間詞判斷失準、可被要求改變口吻、回錯語言、把評論者意見當媒體立場。</li><li><b>數字題特別危險</b>：DPA 發現模型計數能力弱；Bloomberg 發現單純 RAG 更常回答危險問題（第二份報告引述）。</li></ul>
+<h4 class="h3">通用 AI 的對照研究</h4>
+<ul><li><b>EBU／BBC（2025/10）</b>：22 家公共媒體、18 國、14 種語言；45% 的回答至少有一個重大問題，31% 有嚴重出處問題，20% 有重大正確性錯誤。</li><li><b>Tow Center（2025/3）</b>：8 款 AI 搜尋工具辨識新聞出處時超過 60% 答錯。</li></ul>
+<h4 class="h3">使用體驗與品牌</h4>
+<ul><li>TIME 浮動框被批評遮住頭條、關不掉；Ask FT 測試期 20～30 秒的回應時間影響信任；CJR 批評站內 AI 小工具蒐集讀者資料。</li></ul>
+<h4 class="h3">受眾態度（2026 年最新）</h4>
+<ul><li><b>路透《2026 數位新聞報告》</b>：每週用 AI 聊天機器人看新聞的比例從 7% 升到 10%，18～24 歲為 17%；只有 1% 把它當主要來源；整體對 AI 新聞的信任 20%，使用者為 44%。</li><li><b>路透《2026 生成式 AI 與新聞報告》</b>：只有 12% 能接受完全由 AI 製作的新聞，有人監督時為 19%；評論與觀點類最讓人不安。</li></ul>
+<h3 class="h2" id="ch6-4"><a class="anchor" href="#ch6-4">6.4 給天下的評估框架</a></h3>
+<div class="table-wrap"><table><colgroup><col style="width:17.8%"><col style="width:44.4%"><col style="width:37.8%"></colgroup><thead><tr><th>層次</th><th>指標</th><th>說明</th></tr></thead><tbody><tr><td>商業成效（北極星）</td><td>使用者 vs. 對照組的 30／90 日續訂率差異；試用轉訂率；團體授權升級數</td><td>用 A/B 測試避免自我選擇偏誤</td></tr><tr><td>使用與習慣</td><td>訂戶 7／30 日回訪率、每次對話提問數、建議問題點擊率、出處點擊率</td><td>參考 FT、Sky News；觸及只作次要指標</td></tr><tr><td>品質與信任</td><td>每日題庫評分（正確、時效、出處、錯誤前提、公正、法律）、拒答率、負評率、回應時間</td><td>技術團隊管系統，編輯部定標準</td></tr></tbody></table></div>
+</section>
+<section class="chapter" id="ch7"><h2 class="h1"><a class="anchor" href="#ch7">7. 天下雜誌的定位與產品建議</a></h2>
+<aside class="callout"><p class="callout-title">建議定位</p><p><b>「天下訂戶專屬的商管與產業脈絡研究助理」</b>——用天下的報導、2000 大資料與影音，把一件事的來龍去脈講清楚，並讓讀者能回溯原文。</p><p>以標竿同業為樣板：入口學日經（文章底部 2＋2）、權限學 FT 與 NZZ（訂戶＋Pro）、數據學日經 AI リサーチ與 Bloomberg（結構化資料＋圖表）。</p></aside>
+<h3 class="h2" id="ch7-1"><a class="anchor" href="#ch7-1">7.1 天下的籌碼</a></h3>
+<ul><li><b>內容</b>：財經、產業、國際、管理的深度報導；《經濟學人》中文授權內容；《天下影音》與《聽天下》Podcast；《未來城市》《換日線》等子品牌。</li><li><b>結構化資料</b>：《天下 2000 大企業調查》，數位全閱讀已含企業資料庫查詢。</li><li><b>訂閱階梯</b>：天下每日報 App、天下數位全閱讀、企業與學校團體授權。</li><li><b>前哨實驗</b>：2024 年論壇 bot、2025 年 12 月「AI 問趨勢」。</li></ul>
+<h3 class="h2" id="ch7-2"><a class="anchor" href="#ch7-2">7.2 目標使用者與場景</a></h3>
+<div class="table-wrap"><table><colgroup><col style="width:17.8%"><col style="width:31.1%"><col style="width:51.1%"></colgroup><thead><tr><th>使用者</th><th>典型場景</th><th>他們想問的問題（範例）</th></tr></thead><tbody><tr><td>企業主管</td><td>會議前 10 分鐘掌握產業或對手動態</td><td>「台積電海外設廠的進度和風險是什麼？」「這家公司近三年在 2000 大的排名怎麼變？」</td></tr><tr><td>產業分析與企劃人員</td><td>寫報告、做簡報前查背景與數據</td><td>「AI 伺服器供應鏈有哪些台灣廠商？各自的營收規模？」</td></tr><tr><td>職場進修讀者</td><td>讀文章時看懂用語與背景</td><td>「文中說的『主權 AI』是什麼？跟台灣有什麼關係？」</td></tr></tbody></table></div>
+<h3 class="h2" id="ch7-3"><a class="anchor" href="#ch7-3">7.3 定位選項比較</a></h3>
+<div class="table-wrap wide"><table><colgroup><col style="width:24.4%"><col style="width:22.2%"><col style="width:20.0%"><col style="width:20.0%"><col style="width:13.3%"></colgroup><thead><tr><th>選項</th><th>參考</th><th>優點</th><th>風險</th><th>建議</th></tr></thead><tbody><tr><td>A. 訂戶專屬脈絡研究助理</td><td>FT、日經、NZZ</td><td>最符合品牌與訂閱模式</td><td>時效錯誤；需持續評估</td><td>主軸</td></tr><tr><td>B. 特刊／專題 bot</td><td>天下經濟大預測、TIME</td><td>範圍小、有話題</td><td>生命週期短</td><td>行銷引擎</td></tr><tr><td>C. 企業與產業資料查詢</td><td>日經 AI リサーチ、Bloomberg</td><td>可做 B2B 收費</td><td>數字錯誤代價高</td><td>第二階段</td></tr><tr><td>D. 天下學習問答</td><td>（國際少見）</td><td>綁定學習會員</td><td>品牌定位需分開</td><td>另案</td></tr><tr><td>E. 免費、靠廣告</td><td>DeeperDive</td><td>立即廣告收入</td><td>削弱訂閱價值</td><td>不建議</td></tr></tbody></table></div>
+<h3 class="h2" id="ch7-4"><a class="anchor" href="#ch7-4">7.4 產品設計建議</a></h3>
+<h4 class="h3">入口（三軌，不用浮動框）</h4>
+<ul><li><b>文章底部建議問題</b>：比照日經 2＋2，例如「文中企業近三年 2000 大排名怎麼變？」。</li><li><b>站內搜尋與主題頁頂端的 AI 摘要</b>：可收合；單純關鍵字不產生摘要。</li><li><b>限時特刊入口</b>：經濟大預測、2000 大放榜、天下經濟論壇，搭配 LINE 與電子報。</li></ul>
+<h4 class="h3">答案與出處卡</h4>
+<ul><li><b>文章卡</b>：標題、作者、刊出日期與期數、子品牌；答案明寫「這是某年某月的報導」。</li><li><b>即時焦點頁卡</b>：顯示最後更新時間；缺少近期報導時主動標示最新收錄日期。</li><li><b>影音卡</b>：附時間點，點擊從該秒數播放；逐字稿先標註發言者。</li><li><b>數據卡</b>：2000 大的營收、排名、獲利率走結構化查詢，以表格或圖表呈現。</li></ul>
+<h4 class="h3">權限與付費</h4>
+<ul><li>非訂戶可試問 3～5 題後登入或訂閱；訂戶不限次數；跨年度企業比較、匯出等功能保留給團體授權 Pro 版。</li></ul>
+<h4 class="h3">品質與治理</h4>
+<ul><li>繁體中文財經題庫每日評估（錯誤前提、時間詞、數字題、爭議議題、台灣財經用語）。</li><li>版權白名單：確認《經濟學人》授權譯稿、外部專欄、專訪能否被 AI 檢索與摘要。</li><li>擋下改變角色或口吻的指令；找不到就誠實拒答；清楚區分「記者報導」與「AI 整理」；回應時間目標 10 秒內。</li></ul>
+<h3 class="h2" id="ch7-5"><a class="anchor" href="#ch7-5">7.5 分階段路線圖</a></h3>
+<div class="table-wrap"><table><colgroup><col style="width:16.7%"><col style="width:33.3%"><col style="width:27.8%"><col style="width:22.2%"></colgroup><thead><tr><th>階段</th><th>範圍</th><th>入口</th><th>驗證問題</th></tr></thead><tbody><tr><td>0｜特刊延續</td><td>2027 經濟大預測、全球大趨勢特刊 bot</td><td>特刊頁、LINE、電子報</td><td>提問數、登入與註冊數</td></tr><tr><td>1｜訂戶 beta</td><td>近 2～3 年財經產業報導，先挑一個主題（如半導體）</td><td>文章底部建議問題、站內搜尋（10% 訂戶）</td><td>7 日回訪率、出處點擊率、題庫分數</td></tr><tr><td>2｜全訂戶</td><td>全資料庫＋影音逐字稿＋即時焦點頁</td><td>專屬頁面、App 分頁、對話紀錄</td><td>續訂率差異（A/B 測試）</td></tr><tr><td>3｜團體授權 Pro</td><td>2000 大結構化查詢、企業比較、匯出</td><td>團體授權方案</td><td>B2B 合約數、續約率、數字正確率</td></tr></tbody></table></div>
+<h3 class="h2" id="ch7-6"><a class="anchor" href="#ch7-6">7.6 自建或外購</a></h3>
+<p>Arc XP 已把華郵的問答能力產品化，可用 JavaScript 嵌入非 Arc XP 網站，Sky News 就是採用者。評估外購時需確認繁體中文檢索品質、資料不被拿去訓練、讀者提問資料的歸屬，以及能否接上 2000 大資料庫。日經自建檢索模型重做三到四次的經驗顯示，非英文檢索品質是最大的技術風險。</p>
+</section>
+<section class="chapter" id="ch8"><h2 class="h1"><a class="anchor" href="#ch8">8. 主要風險</a></h2>
+<div class="table-wrap"><table><colgroup><col style="width:17.8%"><col style="width:40.0%"><col style="width:42.2%"></colgroup><thead><tr><th>風險</th><th>具體情況</th><th>對策</th></tr></thead><tbody><tr><td>正確性與時效</td><td>把舊報導當最新、接受錯誤前提、數字算錯</td><td>時效排序、錯誤前提偵測、數字走結構化查詢、每日評估</td></tr><tr><td>使用率偏低</td><td>BI 經驗約 1%；FT 也承認不是主要使用方式</td><td>以回訪與續訂為成功標準；建議問題＋站內大量曝光</td></tr><tr><td>干擾閱讀與品牌</td><td>TIME 浮動框遭批評</td><td>不用全站浮動框；可關閉；清楚標示 AI</td></tr><tr><td>版權</td><td>專訪、《經濟學人》授權譯稿、外部專欄</td><td>資料匯入前建立授權白名單（比照日經排除專訪）</td></tr><tr><td>成本</td><td>免費開放導致算力成本高</td><td>主體放在付費牆後；特刊限時開放</td></tr><tr><td>競爭</td><td>公共媒體 AI Chatbot、Google AI 摘要、中央社 AskCNA</td><td>不做綜合快訊；聚焦商管深度與 2000 大資料</td></tr></tbody></table></div>
+</section>
+<section class="chapter" id="ch9"><h2 class="h1"><a class="anchor" href="#ch9">9. 資料衝突與待確認事項</a></h2>
+<div class="table-wrap"><table><colgroup><col style="width:20.0%"><col style="width:44.4%"><col style="width:35.6%"></colgroup><thead><tr><th>項目</th><th>差異</th><th>處理方式</th></tr></thead><tbody><tr><td>Ask FT 使用者規模</td><td>第二份報告引 Nieman Lab：7,000 家機構、35,000 人使用；作品集：82% 採用率</td><td>35,000 人未能找到原文；82% 列為低可信度</td></tr><tr><td>Bloomberg 搜尋成效</td><td>Digiday：使用與點擊各 +15%；第二份報告：行動點擊率 22.7% → 43.9%</td><td>採用 Digiday；後者未能查證</td></tr><tr><td>Bloomberg 訂戶數</td><td>70.7 萬／不到 67 萬／接近 70 萬</td><td>以「約 67～70 萬」表述</td></tr><tr><td>路透 AI 新聞使用率</td><td>2025 年 7%；2026 年 10%</td><td>採用 2026 年 10%</td></tr><tr><td>日經資料範圍</td><td>超過 50 萬篇報導 vs. 2020 年後、多為近 18 個月</td><td>可能是不同時期的口徑，需確認</td></tr><tr><td>Aftonbladet 提問數</td><td>5 萬至 18 萬等多個版本</td><td>採用 INMA 約 15 萬</td></tr><tr><td>《經濟學人》授權</td><td>天下持有中文授權內容</td><td>需確認授權是否涵蓋 AI 檢索與摘要</td></tr></tbody></table></div>
+</section>
+<section class="chapter" id="ch10"><h2 class="h1"><a class="anchor" href="#ch10">10. 主要參考來源</a></h2>
+<ol class="sources"><li><a href="https://www.ftstrategies.com/en-gb/insights/how-ask-ft-is-meeting-user-needs-one-year-in-with-our-generative-ai-feature" target="_blank" rel="noopener">FT Strategies：How Ask FT is meeting user needs one year in</a></li><li><a href="https://www.ftstrategies.com/en-gb/insights/whats-next-for-ask-ft" target="_blank" rel="noopener">FT Strategies：What’s next for Ask FT</a></li><li><a href="https://ftstrategies.com/en-gb/insights/what-has-the-ft-learned-about-launching-its-own-generative-ai-tool" target="_blank" rel="noopener">FT Strategies：What has the FT learned about launching its own generative AI tool</a></li><li><a href="https://pressgazette.co.uk/publishers/nationals/ft-chief-jon-slade-on-how-business-brand-became-a-hit-with-gen-z/" target="_blank" rel="noopener">Press Gazette：FT chief Jon Slade on how business brand became a hit with Gen Z（2025/9）</a></li><li><a href="https://reutersinstitute.politics.ox.ac.uk/news/what-nikkei-learnt-building-its-own-japanese-ai-chatbot" target="_blank" rel="noopener">Reuters Institute：What Nikkei learnt from building its own Japanese AI chatbot（2025/5/20）</a></li><li><a href="https://apps.apple.com/JP/app/id396855834" target="_blank" rel="noopener">日經 App Store 說明：Ask! NIKKEI 功能</a></li><li><a href="https://www.nikkei.com/promotion/" target="_blank" rel="noopener">日經電子版推廣頁</a></li><li><a href="https://codezine.jp/news/detail/28751" target="_blank" rel="noopener">CodeZine：日経バリューサーチ「AIリサーチ」（2026/5）</a></li><li><a href="https://www.persoenlich.com/medien/ki-offnet-das-archiv-fur-leserfragen" target="_blank" rel="noopener">persoenlich.com：FragNZZ（2026/10/7）</a></li><li><a href="https://digiday.com/media/inside-bloomberg-medias-survival-guide-for-the-ai-era/" target="_blank" rel="noopener">Digiday：Inside Bloomberg Media’s survival guide for the AI era（2025/9）</a></li><li><a href="https://pressgazette.co.uk/press-gazette-events/bloomberg-uses-synthetic-characters-to-test-out-products-and-marketing/" target="_blank" rel="noopener">Press Gazette：Bloomberg uses synthetic characters to test products（2025/11）</a></li><li><a href="https://www.bloomberg.com/company/?p=45026" target="_blank" rel="noopener">Bloomberg：Meet ASKB（2026/2）</a></li><li><a href="https://www.niemanlab.org/2026/05/the-economist-launches-a-dedicated-chatgpt-app/" target="_blank" rel="noopener">Nieman Lab：The Economist launches a dedicated ChatGPT app（2026/5）</a></li><li><a href="https://digiday.com/media/the-economist-prepares-for-a-two-track-internet-one-for-humans-and-one-for-ai-agents/" target="_blank" rel="noopener">Digiday：The Economist prepares for a two-track internet</a></li><li><a href="https://pressgazette.co.uk/paywalls/economist-insider-retention/" target="_blank" rel="noopener">Press Gazette：Premium video has boosted subscriber retention for The Economist（2026/6）</a></li><li><a href="https://digiday.com/media/one-year-in-business-insiders-ai-onsite-search-is-boosting-engagement" target="_blank" rel="noopener">Digiday：One year in, Business Insider’s AI onsite search（2025/9）</a></li><li><a href="https://digitalcontentnext.org/?p=47182" target="_blank" rel="noopener">Digital Content Next：Inside TIME’s rollout of its TIMEAI agent（2026/4）</a></li><li><a href="https://pressgazette.co.uk/press-gazette-events/washington-posts-chatbot-has-receioved-tens-of-millions-of-queries/" target="_blank" rel="noopener">Press Gazette：Washington Post’s chatbot has received “tens of millions” of queries（2025/10）</a></li><li><a href="https://www.arcxp.com/2026/11/20/how-sky-news-tested-conversational-search-before-launch/" target="_blank" rel="noopener">Arc XP：How Sky News tested conversational search before launch（2026/11）</a></li><li><a href="https://www.taboola.com/resources/case-studies/huffpost-uk" target="_blank" rel="noopener">Taboola：HuffPost UK case study</a></li><li><a href="https://www.niemanlab.org/2025/09/europe-middle-east-and-africa-newsrooms-are-experimenting-with-conversational-ai/" target="_blank" rel="noopener">Nieman Lab：EMEA newsrooms experimenting with conversational AI（2025/9）</a></li><li><a href="https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026/emerging-uses-ai-chatbots-news-and-what-it-means-journalism" target="_blank" rel="noopener">Reuters Institute：Digital News Report 2026 — AI chatbots for news</a></li><li><a href="https://www.niemanlab.org/2026/11/ai-is-becoming-an-information-gateway-audiences-still-dont-want-it-making-their-news/" target="_blank" rel="noopener">Nieman Lab：Generative AI and News Report 2026 摘要（2026/11）</a></li><li><a href="https://www.npr.org/sections/npr-extra/2025/10/21/g-s1-94424/global-study-on-news-integrity-in-ai-assistants-shows-need-for-safeguards-and-improved-accuracy" target="_blank" rel="noopener">NPR：EBU／BBC News Integrity in AI Assistants（2025/10）</a></li><li><a href="https://technical.ly/software-development/washington-post-ai-bot-update/" target="_blank" rel="noopener">Technical.ly：Washington Post’s AI bot（2025/1）</a></li><li><a href="https://gijn.org/stories/newsrooms-using-ai-chatbots-leverage-reporting/" target="_blank" rel="noopener">GIJN：How newsrooms are using AI chatbots</a></li><li><a href="https://www.cw.com.tw/article/5138909" target="_blank" rel="noopener">天下雜誌：AI 問趨勢！解鎖 2026《經濟大預測》</a></li><li>另一位 agent 的研究報告〈新聞媒體 AI 問答服務與天下定位〉及其參考來源</li></ol>
+</section>
+    <footer class="foot">研究日期 2026-12-03。資料蒐集與整理由 AI（Claude）協作完成，整合兩份研究報告並補充查證；各項事實請以原始來源為準。</footer>
+  </main>
+</div>
+<script>
+(function(){
+  var body=document.body,btn=document.querySelector('.toc-toggle');
+  btn.addEventListener('click',function(){var o=body.classList.toggle('toc-open');btn.setAttribute('aria-expanded',o)});
+  document.querySelector('.scrim').addEventListener('click',function(){body.classList.remove('toc-open');btn.setAttribute('aria-expanded',false)});
+  document.querySelectorAll('.sidebar a').forEach(function(a){a.addEventListener('click',function(){body.classList.remove('toc-open')})});
+  var prog=document.querySelector('.progress');
+  var heads=[].slice.call(document.querySelectorAll('.chapter, h3.h2'));
+  function onScroll(){
+    var h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+    var y=window.scrollY+90,cur=null,ch=null;
+    heads.forEach(function(e){if(e.offsetTop<=y){cur=e.id;if(e.classList.contains('chapter'))ch=e.id}});
+    document.querySelectorAll('.sidebar a,.tabs a').forEach(function(a){var id=a.getAttribute('data-id');a.classList.toggle('on',id===cur||id===ch)});
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+</script>
+</body>
+</html>
