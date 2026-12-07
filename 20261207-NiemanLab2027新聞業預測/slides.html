@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nieman Lab 新聞業 2027 預測整理｜簡報</title>
+<meta name="description" content="Nieman Lab Predictions for Journalism 2027 整理：24 位業界人士對新聞業的預測、觀察依據與推論，以及放在台灣場景是否也會這樣的思考。2026-12-07。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #D60C18; --red-dark: #9D0505; --red-faded: #FEEBEC;
+  --gray-dark: #48545D; --gray: #939EA7; --gray-bright: #D3D5D7; --gray-pastel: #EEEEEE; --gray-faded: #F7F7F7;
+  --blue: #003A9F; --fg: #1A1A1A; --bg: #FFFFFF;
+  --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Roboto", sans-serif;
+  --serif: "Noto Serif TC", "PingFang TC", "Songti TC", serif;
+  --en: "Roboto", "Helvetica Neue", Arial, sans-serif;
+  --bar-h: 52px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: #2B3238; color: var(--fg); font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow: hidden; }
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* ---------- Deck mode ---------- */
+.stage { position: fixed; inset: 0 0 var(--bar-h) 0; overflow: hidden; }
+.deck { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; transform-origin: 0 0; }
+.slide { position: absolute; inset: 0; display: none; flex-direction: column; background: var(--bg); padding: 52px 72px 64px; font-size: 23px; line-height: 1.6; overflow: hidden; }
+.slide.active { display: flex; }
+
+/* ---------- Slide parts ---------- */
+.s-top { display: flex; align-items: center; gap: 12px; font-size: .7em; color: var(--gray-dark); margin-bottom: 1.4em; letter-spacing: .04em; }
+.s-top::before { content: ""; width: 4px; height: 1.2em; background: var(--red); }
+.s-top b { color: var(--red); font-weight: 500; }
+.s-title { font-size: 1.9em; line-height: 1.35; font-weight: 700; margin: 0 0 .45em; letter-spacing: -0.01em; }
+.s-lead { font-size: 1em; color: var(--gray-dark); margin: 0 0 1em; max-width: 54em; }
+.s-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: .9em; }
+.s-foot { position: absolute; left: 72px; right: 72px; bottom: 22px; display: flex; justify-content: space-between; align-items: center; font-size: .62em; color: var(--gray); border-top: 1px solid var(--gray-pastel); padding-top: 10px; }
+.s-foot a { color: var(--gray-dark); }
+.s-foot a:hover { color: var(--blue); }
+.s-num { font-family: var(--en); }
+.red { color: var(--red); }
+.muted { color: var(--gray-dark); }
+.small { font-size: .78em; }
+.note { font-size: .72em; color: var(--gray); }
+
+.grid { display: grid; gap: .8em; }
+.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.card { border: 1px solid var(--gray-bright); border-radius: 4px; padding: .8em 1em; font-size: .82em; line-height: 1.6; background: var(--bg); }
+.card h3 { font-size: 1.12em; margin: 0 0 .35em; line-height: 1.4; }
+.card p { margin: 0; }
+.card ul { margin: 0; padding-left: 1.2em; }
+.card li { margin: .15em 0; }
+.card.accent { border-top: 3px solid var(--red); }
+.card.fill { background: var(--gray-faded); border-color: var(--gray-faded); }
+.card .tagline { display: block; font-size: .82em; color: var(--red); font-weight: 500; margin-bottom: .2em; letter-spacing: .04em; }
+.stat { display: flex; flex-direction: column; gap: .2em; }
+.stat .num { font-family: var(--en); font-size: 2.1em; font-weight: 700; line-height: 1.1; color: var(--red); }
+.stat .num small { font-size: .5em; font-weight: 500; color: var(--gray-dark); margin-left: .2em; }
+.stat .lab { font-size: .9em; }
+.pill { display: inline-block; font-size: .72em; padding: .1em .6em; border-radius: 2px; background: var(--gray-pastel); color: var(--gray-dark); margin: .15em .2em .15em 0; white-space: nowrap; }
+.pill.red { background: var(--red-faded); color: var(--red-dark); }
+
+table.t { width: 100%; border-collapse: collapse; font-size: .74em; line-height: 1.55; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: .5em .7em; border-bottom: 1px solid var(--gray-pastel); }
+table.t th { background: var(--gray-faded); font-weight: 700; white-space: nowrap; }
+table.t td:first-child { font-weight: 700; white-space: nowrap; }
+.t-wrap { overflow-x: auto; }
+
+/* Cover */
+.cover { justify-content: center; padding: 72px 96px; }
+.cover .eyebrow { color: var(--red); font-size: .8em; font-weight: 500; letter-spacing: .1em; margin: 0 0 1em; }
+.cover h1 { font-family: var(--serif); font-size: 2.7em; line-height: 1.3; margin: 0 0 .5em; letter-spacing: -0.01em; }
+.cover .sub { font-size: 1.05em; color: var(--gray-dark); margin: 0 0 1.6em; max-width: 36em; }
+.cover .meta { display: flex; gap: 2.4em; font-size: .78em; color: var(--gray-dark); border-top: 1px solid var(--gray-pastel); padding-top: 1em; flex-wrap: wrap; }
+.cover .meta b { color: var(--fg); font-weight: 500; margin-right: .5em; }
+.cover-bar { position: absolute; left: 0; top: 0; bottom: 0; width: 12px; background: var(--red); }
+.cta { display: inline-flex; align-items: center; gap: .6em; margin-top: 1.4em; font-size: .82em; border: 1px solid var(--gray-bright); border-radius: 4px; padding: .55em 1em; color: var(--fg); align-self: flex-start; }
+.cta:hover { text-decoration: none; border-color: var(--gray-dark); }
+.cta span { color: var(--blue); }
+
+/* Timeline (slide 3) */
+.shift { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 1.2em; align-items: stretch; }
+.shift .arrow { align-self: center; font-size: 1.8em; color: var(--red); font-family: var(--en); }
+.era { padding: 1em 1.2em; border-radius: 4px; font-size: .84em; }
+.era.old { background: var(--gray-faded); }
+.era.new { border: 1px solid var(--gray-bright); border-top: 3px solid var(--red); }
+.era h3 { margin: 0 0 .5em; font-size: 1.1em; }
+.era .yr { font-family: var(--en); color: var(--gray-dark); font-weight: 500; }
+.era ul { margin: 0; padding-left: 1.2em; }
+.era li { margin: .25em 0; }
+
+/* Flow (slide 11) */
+.flow { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .5em; }
+.step { position: relative; border-top: 3px solid var(--red); background: var(--gray-faded); padding: .6em .6em .7em; font-size: .7em; line-height: 1.5; }
+.step b { display: block; font-size: 1.15em; margin-bottom: .3em; }
+.step .n { font-family: var(--en); color: var(--red); font-weight: 700; font-size: .95em; }
+
+/* Roadmap (slide 13) */
+.road { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 2px solid var(--gray-bright); }
+.phase { padding: 1em 1em 0 0; font-size: .78em; line-height: 1.6; position: relative; }
+.phase::before { content: ""; position: absolute; top: -8px; left: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 3px solid var(--red); }
+.phase .when { font-family: var(--en); color: var(--gray-dark); font-size: .9em; margin-top: .4em; }
+.phase h3 { font-size: 1.15em; margin: .1em 0 .5em; }
+.phase ul { margin: 0; padding-left: 1.1em; }
+.phase li { margin: .2em 0; }
+
+/* Decision list */
+ol.dec { margin: 0; padding: 0; list-style: none; counter-reset: d; font-size: .82em; }
+ol.dec li { counter-increment: d; display: grid; grid-template-columns: 2em 1fr; gap: .4em; padding: .45em 0; border-bottom: 1px solid var(--gray-pastel); line-height: 1.5; }
+ol.dec li::before { content: counter(d); font-family: var(--en); font-weight: 700; color: var(--red); }
+
+/* Links slide */
+.chapters { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .6em; }
+.chapters a { display: flex; flex-direction: column; gap: .3em; border: 1px solid var(--gray-bright); border-radius: 4px; padding: .8em; font-size: .74em; color: var(--fg); line-height: 1.5; }
+.chapters a:hover { text-decoration: none; border-color: var(--gray-dark); }
+.chapters .cn { font-family: var(--en); color: var(--red); font-weight: 700; }
+.chapters b { font-size: 1.1em; }
+.url { font-family: var(--en); font-size: .82em; word-break: break-all; }
+
+/* ---------- Controls ---------- */
+.bar { position: fixed; left: 0; right: 0; bottom: 0; height: var(--bar-h); background: #1F252A; color: #fff; display: flex; align-items: center; gap: 10px; padding: 0 16px; font-size: 14px; z-index: 10; }
+.bar .ctl { font: inherit; color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.28); border-radius: 4px; padding: 5px 12px; cursor: pointer; white-space: nowrap; text-decoration: none; }
+.bar .ctl:hover { border-color: #fff; text-decoration: none; }
+.bar .ctl:disabled { opacity: .35; cursor: default; }
+.bar .count { font-family: var(--en); min-width: 64px; text-align: center; color: rgba(255,255,255,.85); }
+.bar .spacer { flex: 1; }
+.bar .hint { color: rgba(255,255,255,.55); font-size: 12px; }
+.progress { position: fixed; left: 0; bottom: var(--bar-h); height: 3px; background: var(--red); width: 0; z-index: 11; transition: width 200ms; }
+
+.overview { position: fixed; inset: 0 0 var(--bar-h) 0; background: rgba(31, 37, 42, .96); z-index: 20; overflow-y: auto; padding: 32px; display: none; }
+.overview.open { display: block; }
+.overview h2 { color: #fff; font-size: 18px; margin: 0 0 16px; font-weight: 500; }
+.ov-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.ov-grid button { font: inherit; text-align: left; background: #fff; border: 0; border-radius: 4px; padding: 14px 16px; cursor: pointer; display: flex; gap: 10px; line-height: 1.5; font-size: 14px; color: var(--fg); border-top: 3px solid transparent; }
+.ov-grid button:hover, .ov-grid button.cur { border-top-color: var(--red); }
+.ov-grid .on { font-family: var(--en); color: var(--red); font-weight: 700; min-width: 22px; }
+
+/* ---------- Reflow mode (narrow screens): slides stack and scroll ---------- */
+body.reflow { overflow: auto; background: var(--bg); }
+body.reflow .stage { position: static; overflow: visible; }
+body.reflow .deck { position: static; width: auto; height: auto; transform: none !important; }
+body.reflow .slide { position: relative; display: flex; inset: auto; padding: 36px 18px 64px; font-size: 15px; border-bottom: 8px solid var(--gray-pastel); overflow: visible; }
+body.reflow .s-foot { left: 18px; right: 18px; bottom: 16px; }
+body.reflow .g2, body.reflow .g3, body.reflow .g4, body.reflow .chapters, body.reflow .road { grid-template-columns: minmax(0, 1fr); }
+body.reflow .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+body.reflow .shift { grid-template-columns: minmax(0, 1fr); }
+body.reflow .shift .arrow { transform: rotate(90deg); justify-self: center; }
+body.reflow .phase { padding: 1em 0 1em 1.4em; border-left: 2px solid var(--gray-bright); }
+body.reflow .road { border-top: 0; }
+body.reflow .phase::before { top: 1.2em; left: -8px; }
+body.reflow .cover { min-height: 88vh; padding: 48px 22px; }
+body.reflow .cover h1 { font-size: 2.1em; }
+body.reflow .cover-bar { width: 6px; }
+body.reflow table.t { min-width: 560px; }
+body.reflow .bar .hint, body.reflow #prev, body.reflow #next, body.reflow .count { display: none; }
+body.reflow .progress { display: none; }
+body.reflow .stage { padding-bottom: var(--bar-h); }
+
+@media print {
+  @page { size: 1280px 720px; margin: 0; }
+  body { overflow: visible; background: #fff; }
+  .bar, .progress, .overview { display: none !important; }
+  .stage { position: static; }
+  .deck { position: static; transform: none !important; width: 1280px; height: auto; }
+  .slide { position: relative; display: flex !important; width: 1280px; height: 720px; break-after: page; }
+}
+
+.g5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.rate { display:inline-block; font-size:.78em; font-weight:700; padding:0 .5em; border-radius:2px; white-space:nowrap; }
+.rate.h { background: var(--red); color:#fff; } .rate.m { background:#FFF1D6; color:#8A5A00; } .rate.l { background: var(--gray-pastel); color: var(--gray-dark); }
+table.t.items { font-size: .72em; }
+table.t.items td:first-child { white-space: normal; width: 28%; }
+table.t.items td:nth-child(2) { width: 34%; }
+table.t.items .au { display:block; font-weight:400; color: var(--gray-dark); font-size:.9em; }
+table.t.items .no { font-family: var(--en); color: var(--red); margin-right:.3em; }
+.big3 .stat .num { font-size: 2.6em; }
+.rlist { font-size:.7em; line-height:1.7; color: var(--gray-dark); margin-top:.4em; }
+body.reflow .g5 { grid-template-columns: minmax(0,1fr); }
+</style>
+</head>
+<body>
+<div class="stage">
+<div class="deck" id="deck">
+
+<section class="slide cover" data-title="封面">
+  <div class="cover-bar" aria-hidden="true"></div>
+  <p class="eyebrow">天下雜誌數位產品・趨勢整理簡報</p>
+  <h1>Nieman Lab<br>新聞業 2027 預測整理</h1>
+  <p class="sub">24 位業界人士怎麼看 2027 年的新聞業，以及放在台灣場景是否也會這樣。</p>
+  <div class="meta"><span><b>整理日期</b>2026-12-07</span><span><b>範圍</b>截至當日已刊出 24 篇</span><span><b>頁數</b>13 頁・約 10 分鐘</span></div>
+  <a class="cta" href="https://diedy-cw.github.io/20261207-NiemanLab2027新聞業預測/" target="_blank" rel="noopener">需要每篇的依據與推論時，閱讀完整報告<span>diedy-cw.github.io/20261207-NiemanLab2027新聞業預測</span></a>
+</section>
+
+<section class="slide " data-title="五個關鍵訊號">
+  <div class="s-top"><b>五個關鍵訊號</b>Nieman Lab 2027 預測整理</div>
+  <h2 class="s-title">AI 湧入之後，新聞業在重新回答「我們提供什麼別人給不了的東西」</h2>
+  <div class="s-body"><div class="grid g5" style="flex:1"><div class="card accent"><span class="tagline">訊號 1</span><h3>AI 從「工具」變成「基礎設施」</h3><p>成本會漲、供應商可能斷線、AI 本身也會成為假訊息的攻擊目標。新聞室需要掌握自己的 AI 能力，甚至從賣文章轉向賣結構化資訊。</p><p class="note" style="margin-top:.5em">Grut・Chua・Karolian</p></div><div class="card accent"><span class="tagline">訊號 2</span><h3>「人」成為最難被複製的價值</h3><p>記者的個性、看得見的採訪人力、能被驗證的真人身分，會是對抗 AI 垃圾內容的差異化。</p><p class="note" style="margin-top:.5em">Sweeney・Kahn・Toff・Mintz</p></div><div class="card accent"><span class="tagline">訊號 3</span><h3>創作者與新聞的界線消失</h3><p>判斷標準從「你是誰」轉向「你怎麼做」：錢從哪裡來、立場是否公開、資料來源、錯了怎麼處理；而與頭部創作者合作的窗口正在關閉。</p><p class="note" style="margin-top:.5em">Mayer・Nelson・Smith Galer</p></div><div class="card accent"><span class="tagline">訊號 4</span><h3>從流量轉向影響力</h3><p>新聞要幫讀者「把事情做完」，告訴他們怎麼參與；資助者會要求看到公民回報；產品可以拆小，用低價電子報先建立付費關係。</p><p class="note" style="margin-top:.5em">Ignaczak・Darr・Kodner</p></div><div class="card accent"><span class="tagline">訊號 5</span><h3>人才斷層</h3><p>AI 拿走了新人練基本功的工作，學徒制度與新聞教育都要重新設計，產品管理會成為新聞教育的新方向。</p><p class="note" style="margin-top:.5em">Lowe・Royal</p></div></div></div>
+  <div class="s-foot"><a href="https://diedy-cw.github.io/20261207-NiemanLab2027新聞業預測/#ch0" target="_blank" rel="noopener">完整報告：摘要</a><span class="s-num"></span></div>
+</section>
+
+<section class="slide " data-title="台灣適用度總覽">
+  <div class="s-top"><b>放在台灣，也會這樣嗎？</b>Nieman Lab 2027 預測整理</div>
+  <h2 class="s-title">24 篇中有 13 篇在台灣高度適用，多數趨勢台灣已在其中</h2>
+  <div class="s-body"><div class="grid g3 big3">
+    <div class="card stat"><span class="num">13<small>篇</small></span><span class="lab"><span class="rate h">高</span> 同樣趨勢會在台灣發生，或已經發生</span><div class="rlist">01 Emily Sweeney、02 Ståle Grut、03 Mira Lowe、06 Gretel Kahn、08 Joy Mayer、11 Jon Ralston、13 Gina Chua、14 Robin Kwong、15 Liz Kelly Nelson、16 Richard J. Tofel、19 Sophia Smith Galer、21 Benjamin Toff、23 Lior Kodner</div></div>
+    <div class="card stat"><span class="num">7<small>篇</small></span><span class="lab"><span class="rate m">中</span> 部分會發生，或發生得更慢、形式不同</span><div class="rlist">04 Matt Karolian、05 Andrew Donohue、07 Cindy Royal、12 Tristan Werkmeister、17 Nina Ignaczak、18 Celeste Headlee、22 Sam Mintz</div></div>
+    <div class="card stat"><span class="num">4<small>篇</small></span><span class="lab"><span class="rate l">低</span> 台灣結構不同，較適合當成借鏡</span><div class="rlist">09 Joshua P. Darr、10 Emi Kolawole、20 Chris Krewson、24 Bill Adair</div></div>
+  </div>
+  <p class="note">背景數據：路透 2026 數位新聞報告，台灣新聞信任度由 30% 降至 25%（全球 37%）；LINE 49%、YouTube 48%、Facebook 47% 為台灣人看新聞的前三大平台。</p></div>
+  <div class="s-foot"><a href="https://diedy-cw.github.io/20261207-NiemanLab2027新聞業預測/#ch-list" target="_blank" rel="noopener">完整報告：24 篇預測一覽</a><span class="s-num"></span></div>
+</section>
+
+<section class="slide " data-title="一、AI 基礎設施">
+  <div class="s-top"><b>主題一・AI 改寫新聞的基礎設施與工作方式</b>Nieman Lab 2027 預測整理</div>
+  <h2 class="s-title">AI 改寫新聞的基礎設施與工作方式</h2><p class="s-lead" style="font-size:.82em">這一組預測不把 AI 當成「好用的工具」，而是把它當成會改變成本結構、供應商關係與攻擊面的基礎設施。</p>
+  <div class="s-body"><div class="t-wrap"><table class="t items" style="font-size:.68em"><thead><tr><th>預測</th><th>關鍵觀點</th><th>台灣也會這樣嗎？</th></tr></thead><tbody><tr><td><span class="no">02</span>新聞業走出「AI 補貼陷阱」<span class="au">Ståle Grut</span></td><td>擺脫 AI 公司的優惠價與條件，在新聞室內部運行開源模型</td><td><span class="rate h">高</span> 會且更迫切：已有 AI 摘要流量的教訓，還需評估模型來源與地緣風險</td></tr><tr><td><span class="no">13</span>AI 顛覆「自然秩序」的一年<span class="au">Gina Chua</span></td><td>AI 讓駭客、調查、內容生產都變便宜，好壞用途同時爆發</td><td><span class="rate h">高</span> 會且影響更大：繁中語料少，AI 更容易被假訊息污染</td></tr><tr><td><span class="no">14</span>新聞室的 AI 代理應該幫人「討論」新聞<span class="au">Robin Kwong</span></td><td>新聞室的 AI 代理進入社群群組，協助人討論，而不是取代人</td><td><span class="rate h">高</span> 會：LINE 群組是最適合的場域，「互動標準」更關鍵</td></tr><tr><td><span class="no">10</span>記者與負責任 AI 人才，共同寫下 AI 的下一章<span class="au">Emi Kolawole</span></td><td>被裁的記者與負責任 AI 工程師，會合創新一波 AI 公司</td><td><span class="rate l">低</span> 可能性低；較可能以公民科技或非營利形式出現</td></tr><tr><td><span class="no">22</span>AI 偵測器成為新聞工作者的必備軟體<span class="au">Sam Mintz</span></td><td>檢查 AI 寫作會成為新聞室例行工作，用來追問而不是定罪</td><td><span class="rate m">中</span> 需求會出現，但中文偵測工具的準確度仍不確定</td></tr></tbody></table></div></div>
+  <div class="s-foot"><a href="https://diedy-cw.github.io/20261207-NiemanLab2027新聞業預測/#ch1" target="_blank" rel="noopener">完整報告：一、AI 改寫新聞的基礎設施與工作方式</a><span class="s-num"></span></div>
+</section>
+
+<section class="slide " data-title="二、真實性與信任">
+  <div class="s-top"><b>主題二・真實性與信任：「人」成為差異化</b>Nieman Lab 2027 預測整理</div>
+  <h2 class="s-title">真實性與信任：「人」成為差異化</h2><p class="s-lead" style="font-size:.82em">在 AI 生成內容氾濫的環境中，多位作者不約而同指向同一件事：看得見的「真人」與「人力」，會成為新聞最難被複製的價值；但也有人對信任的走向相當悲觀。</p>
+  <div class="s-body"><div class="t-wrap"><table class="t items" style="font-size:.68em"><thead><tr><th>預測</th><th>關鍵觀點</th><th>台灣也會這樣嗎？</th></tr></thead><tbody><tr><td><span class="no">01</span>在 AI 垃圾內容中，新聞室將擁抱「怪」與道地的在地感<span class="au">Emily Sweeney</span></td><td>記者展現個性與在地口音，真誠成為優勢；呈現方式放鬆，編採標準不放鬆</td><td><span class="rate h">高</span> 會；但台灣政治極化，宜展現生活化個性，避免表達個人政治意見</td></tr><tr><td><span class="no">06</span>記者將必須證明自己是人<span class="au">Gretel Kahn</span></td><td>AI 文字難以分辨，記者不只要展現是人，還要能證明是人</td><td><span class="rate h">高</span> 會；「網軍」指控常見，作者頁與採訪透明是低成本的信任設計</td></tr><tr><td><span class="no">21</span>手工、有機、純天然的新聞<span class="au">Benjamin Toff</span></td><td>新聞業分成 AI 量產派與人工原創派，後者要讓人力被看見</td><td><span class="rate h">高</span> 會，分化已經可見；把「人做的」具體標示成付費理由</td></tr><tr><td><span class="no">11</span>「認同文化」會更惡化<span class="au">Jon Ralston</span></td><td>演算法餵養偏見，「認同文化」會更惡化</td><td><span class="rate h">高</span> 會；台灣信任度僅 25%，媒體市場本身就有同溫層</td></tr><tr><td><span class="no">18</span>對全國性媒體的不信任會加深<span class="au">Celeste Headlee</span></td><td>全國性媒體信任下降，地方與全國的信任差距擴大</td><td><span class="rate m">中</span> 新聞疲乏會發生；但台灣的信任落差沿政治立場而非地理劃分</td></tr></tbody></table></div></div>
+  <div class="s-foot"><a href="https://diedy-cw.github.io/20261207-NiemanLab2027新聞業預測/#ch2" target="_blank" rel="noopener">完整報告：二、真實性與信任：「人」成為差異化</a><span class="s-num"></span></div>
+</section>
+
+<section class="slide " data-title="三、創作者">
+  <div class="s-top"><b>主題三・創作者與新聞的邊界消失</b>Nieman Lab 2027 預測整理</div>
+  <h2 class="s-title">創作者與新聞的邊界消失</h2><p class="s-lead" style="font-size:.82em">四位作者從不同角度談創作者：該不該把他們當記者、誰有權認證、合作成本會怎麼變、新聞教育怎麼回應。共同結論是：判斷標準正從「身分」轉向「做法」。</p>
+  <div class="s-body"><div class="t-wrap"><table class="t items"><thead><tr><th>預測</th><th>關鍵觀點</th><th>台灣也會這樣嗎？</th></tr></thead><tbody><tr><td><span class="no">08</span>「創作者新聞」將就是「新聞」<span class="au">Joy Mayer</span></td><td>以作品而非頭銜判斷，創作者新聞就是新聞</td><td><span class="rate h">高</span> 會，台灣已走得更前面；但要更重視資金來源透明</td></tr><tr><td><span class="no">15</span>2027 年人人都想認證新聞創作者，但沒有人應該這麼做<span class="au">Liz Kelly Nelson</span></td><td>沒有人該握有認證創作者的權力；改用錢、立場、來源、更正四個過濾器</td><td><span class="rate h">高</span> 會；2028 大選前，誰能進記者會、參與辯論將成議題</td></tr><tr><td><span class="no">19</span>與創作者合作的價格，將讓多數新聞媒體付不起<span class="au">Sophia Smith Galer</span></td><td>頭部創作者已專業化，多數媒體將付不起合作</td><td><span class="rate h">高</span> 會且更早；改找中小型、垂直領域的知識型創作者</td></tr><tr><td><span class="no">12</span>下一屆新聞系學生，早已擁有百萬粉絲<span class="au">Tristan Werkmeister</span></td><td>新聞系學生自帶粉絲，學校要把創作者輔導納入正規課程</td><td><span class="rate m">中</span> 部分會；學生較常轉向行銷與業配，倫理訓練容易被邊緣化</td></tr></tbody></table></div></div>
+  <div class="s-foot"><a href="https://diedy-cw.github.io/20261207-NiemanLab2027新聞業預測/#ch3" target="_blank" rel="noopener">完整報告：三、創作者與新聞的邊界消失</a><span class="s-num"></span></div>
+</section>
+
+<section class="slide " data-title="四、人才培育">
+  <div class="s-top"><b>主題四・人才培育與新聞教育</b>Nieman Lab 2027 預測整理</div>
+  <h2 class="s-title">人才培育與新聞教育</h2><p class="s-lead" style="font-size:.82em">AI 拿走了過去用來練基本功的工作，新聞教育與職涯路徑都需要重新設計。</p>
+  <div class="s-body"><div class="t-wrap"><table class="t items"><thead><tr><th>預測</th><th>關鍵觀點</th><th>台灣也會這樣嗎？</th></tr></thead><tbody><tr><td><span class="no">03</span>新聞業會重建「學徒階梯」<span class="au">Mira Lowe</span></td><td>AI 拿走練基本功的工作，業界要刻意重建新人的學習與導師制度</td><td><span class="rate h">高</span> 會；台灣即時新聞壓力大，新人斷層更明顯</td></tr><tr><td><span class="no">07</span>新聞與大傳學位將轉型為「內容創作」與「產品管理」學程<span class="au">Cindy Royal</span></td><td>新聞傳播科系會轉向內容創作與數位產品管理</td><td><span class="rate m">中</span> 方向相同但更慢；新聞背景的產品經理是人才缺口</td></tr></tbody></table></div></div>
+  <div class="s-foot"><a href="https://diedy-cw.github.io/20261207-NiemanLab2027新聞業預測/#ch4" target="_blank" rel="noopener">完整報告：四、人才培育與新聞教育</a><span class="s-num"></span></div>
+</section>
+
+<section class="slide " data-title="五、商業模式">
+  <div class="s-top"><b>主題五・商業模式與產品</b>Nieman Lab 2027 預測整理</div>
+  <h2 class="s-title">商業模式與產品</h2><p class="s-lead" style="font-size:.82em">從「賣文章」到「賣資訊」、從「綑綁訂閱」到「拆分產品」，以及政策如何意外改善媒體體質。</p>
+  <div class="s-body"><div class="t-wrap"><table class="t items"><thead><tr><th>預測</th><th>關鍵觀點</th><th>台灣也會這樣嗎？</th></tr></thead><tbody><tr><td><span class="no">04</span>掌握「無瑕位元」<span class="au">Matt Karolian</span></td><td>領先媒體轉型為「資訊公司」，賣結構化知識圖譜給自家產品與企業</td><td><span class="rate m">中</span> 部分會；財經媒體的企業與產業資料最有機會</td></tr><tr><td><span class="no">23</span>媒體將拆分電子報單獨販售<span class="au">Lior Kodner</span></td><td>老牌媒體把電子報拆成低價產品，先建立付費關係</td><td><span class="rate h">高</span> 會，台灣條件適合；可測試 LINE 作為推送載體</td></tr><tr><td><span class="no">20</span>加州政策的副作用，讓獨立媒體變得更強韌<span class="au">Chris Krewson</span></td><td>加州稅收抵免以投保為條件，讓獨立媒體降低訴訟風險</td><td><span class="rate l">低</span> 趨勢不會發生，但「用補助換體質」的設計值得借鏡</td></tr></tbody></table></div></div>
+  <div class="s-foot"><a href="https://diedy-cw.github.io/20261207-NiemanLab2027新聞業預測/#ch5" target="_blank" rel="noopener">完整報告：五、商業模式與產品</a><span class="s-num"></span></div>
+</section>
+
+<section class="slide " data-title="六、地方新聞">
+  <div class="s-top"><b>主題六・地方新聞與公共影響</b>Nieman Lab 2027 預測整理</div>
+  <h2 class="s-title">地方新聞與公共影響</h2><p class="s-lead" style="font-size:.82em">從「被看幾次」轉向「改變了什麼」：如何證明新聞的公民價值，以及如何讓讀者從資訊走到行動。</p>
+  <div class="s-body"><div class="t-wrap"><table class="t items"><thead><tr><th>預測</th><th>關鍵觀點</th><th>台灣也會這樣嗎？</th></tr></thead><tbody><tr><td><span class="no">17</span>地方新聞學會「把事情做完」<span class="au">Nina Ignaczak</span></td><td>地方新聞要告訴讀者誰在決定、何時開會、怎麼參與</td><td><span class="rate m">中</span> 會；可用固定的「行動框」連結公聽會與參與平台</td></tr><tr><td><span class="no">09</span>地方新聞的資助，要把「學習」內建進去<span class="au">Joshua P. Darr</span></td><td>資助者會要求公民回報的證據，點閱指標的重要性下降</td><td><span class="rate l">低</span> 情境不同：台灣地方媒體多靠政府宣導經費，KPI 仍綁流量</td></tr></tbody></table></div></div>
+  <div class="s-foot"><a href="https://diedy-cw.github.io/20261207-NiemanLab2027新聞業預測/#ch6" target="_blank" rel="noopener">完整報告：六、地方新聞與公共影響</a><span class="s-num"></span></div>
+</section>
+
+<section class="slide " data-title="七、政治問責">
+  <div class="s-top"><b>主題七・政治與問責報導</b>Nieman Lab 2027 預測整理</div>
+  <h2 class="s-title">政治與問責報導</h2><p class="s-lead" style="font-size:.82em">2027 年是美國 2028 大選的提名年。兩位作者呼籲回到具體的問責報導，並用同一把尺檢視所有陣營；另一位則從標題用字談新聞寫作的慣性。</p>
+  <div class="s-body"><div class="t-wrap"><table class="t items"><thead><tr><th>預測</th><th>關鍵觀點</th><th>台灣也會這樣嗎？</th></tr></thead><tbody><tr><td><span class="no">05</span>貪腐報導強勢回歸<span class="au">Andrew Donohue</span></td><td>揭發貪腐會成為各種規模新聞室的重點，比抽象談民主更有效</td><td><span class="rate m">中</span> 部分會；台灣貪腐報導容易被政治化，需用同一套標準</td></tr><tr><td><span class="no">16</span>讓在野陣營保持誠實的關鍵一年<span class="au">Richard J. Tofel</span></td><td>2028 提名年，新聞界要用同一把尺檢視所有陣營與潛在人選</td><td><span class="rate h">高</span> 高度相關：台灣同樣 2028 大選，且行政與立法分屬不同陣營</td></tr><tr><td><span class="no">24</span>別再用「-門」了<span class="au">Bill Adair</span></td><td>標題不再用「-gate」這種懶惰的標籤</td><td><span class="rate l">低</span> 可能性低；但可訂出「門」字的使用指南</td></tr></tbody></table></div></div>
+  <div class="s-foot"><a href="https://diedy-cw.github.io/20261207-NiemanLab2027新聞業預測/#ch7" target="_blank" rel="noopener">完整報告：七、政治與問責報導</a><span class="s-num"></span></div>
+</section>
+
+<section class="slide " data-title="台灣場景總評">
+  <div class="s-top"><b>台灣場景總評</b>Nieman Lab 2027 預測整理</div>
+  <h2 class="s-title">台灣多數已在趨勢中，且政治極化與繁中語料少帶來額外風險</h2>
+  <div class="s-body"><div class="grid g3" style="flex:1"><div class="card accent"><span class="tagline">會發生</span><h3>最可能發生、甚至已經發生</h3><p>創作者成為主要新聞來源、新聞信任度下滑（台灣 2026 年僅 25%）、AI 帶來的資訊戰風險、LINE 群組作為新聞討論場域、以「人味」與深度報導做差異化、低價拆分產品。</p></div><div class="card accent"><span class="tagline">特殊加乘</span><h3>台灣有特殊加乘</h3><p>政治極化讓「記者表達意見」與「貪腐報導」更容易被貼標籤；繁中語料量少，讓 AI 更容易被假訊息污染；行政與立法由不同陣營掌握，使 2027 年的政治監督更需要「同一把尺」。</p></div><div class="card fill"><span class="tagline">可當借鏡</span><h3>較不會照搬，可當借鏡</h3><p>地方與全國媒體的信任落差（台灣主要沿政治立場分化）、基金會主導的地方新聞評估、媒體責任保險制度、「-門」標籤消失。</p></div></div></div>
+  <div class="s-foot"><a href="https://diedy-cw.github.io/20261207-NiemanLab2027新聞業預測/#ch0-tw" target="_blank" rel="noopener">完整報告：台灣場景總評</a><span class="s-num"></span></div>
+</section>
+
+<section class="slide " data-title="五個行動建議">
+  <div class="s-top"><b>給數位產品團隊</b>Nieman Lab 2027 預測整理</div>
+  <h2 class="s-title">五個可以先做的行動</h2>
+  <div class="s-body"><ol class="dec" style="font-size:.9em"><li>盤點 AI 供應商依賴與成本，準備第二供應商；涉及消息來源的敏感資料改用本地模型處理。</li><li>強化「人」的信任設計：記者作者頁、「這篇報導怎麼做出來的」說明區塊、AI 使用揭露。</li><li>測試低價單一主題的付費產品（電子報或 LINE 推送），以先建立付費關係為目標。</li><li>把既有的結構化資料（企業、人物、產業數據）整理成知識圖譜，先支撐內部 AI 問答產品，再評估對外授權。</li><li>政策與財經報導加入固定的「行動框」，告訴讀者影響誰、何時生效、可以怎麼表達意見。</li></ol>
+  <p class="note">行動建議為整理者依這些預測歸納，並非原文作者的觀點。</p></div>
+  <div class="s-foot"><a href="https://diedy-cw.github.io/20261207-NiemanLab2027新聞業預測/#ch0-act" target="_blank" rel="noopener">完整報告：五個行動建議</a><span class="s-num"></span></div>
+</section>
+
+<section class="slide " data-title="延伸閱讀">
+  <div class="s-top"><b>延伸閱讀</b>Nieman Lab 2027 預測整理</div>
+  <h2 class="s-title">每篇的觀察依據、推論原由與台灣思考，請見完整報告</h2>
+  <div class="s-body"><div class="chapters" style="grid-template-columns:repeat(7,minmax(0,1fr))"><a href="https://diedy-cw.github.io/20261207-NiemanLab2027新聞業預測/#ch1" target="_blank" rel="noopener"><span class="cn">一</span><b>AI 基礎設施</b><span class="muted">5 篇</span></a><a href="https://diedy-cw.github.io/20261207-NiemanLab2027新聞業預測/#ch2" target="_blank" rel="noopener"><span class="cn">二</span><b>真實性與信任</b><span class="muted">5 篇</span></a><a href="https://diedy-cw.github.io/20261207-NiemanLab2027新聞業預測/#ch3" target="_blank" rel="noopener"><span class="cn">三</span><b>創作者</b><span class="muted">4 篇</span></a><a href="https://diedy-cw.github.io/20261207-NiemanLab2027新聞業預測/#ch4" target="_blank" rel="noopener"><span class="cn">四</span><b>人才培育</b><span class="muted">2 篇</span></a><a href="https://diedy-cw.github.io/20261207-NiemanLab2027新聞業預測/#ch5" target="_blank" rel="noopener"><span class="cn">五</span><b>商業模式</b><span class="muted">3 篇</span></a><a href="https://diedy-cw.github.io/20261207-NiemanLab2027新聞業預測/#ch6" target="_blank" rel="noopener"><span class="cn">六</span><b>地方新聞</b><span class="muted">2 篇</span></a><a href="https://diedy-cw.github.io/20261207-NiemanLab2027新聞業預測/#ch7" target="_blank" rel="noopener"><span class="cn">七</span><b>政治問責</b><span class="muted">3 篇</span></a></div>
+  <div class="card fill"><p>完整報告：<a class="url" href="https://diedy-cw.github.io/20261207-NiemanLab2027新聞業預測/" target="_blank" rel="noopener">https://diedy-cw.github.io/20261207-NiemanLab2027新聞業預測/</a></p><p>原文合集：<a class="url" href="https://www.niemanlab.org/collection/predictions-2027/" target="_blank" rel="noopener">niemanlab.org/collection/predictions-2027</a></p></div>
+  <p class="note">整理日期 2026-12-07，涵蓋截至當日已刊出的 24 篇預測（Nieman Lab 表示系列將更新至 12 月 17 日）。內容由 AI（Claude）協作整理與翻譯摘要，「台灣場景思考」為整理者的判斷；各項事實請以原文為準。</p></div>
+  <div class="s-foot"><span></span><span class="s-num"></span></div>
+</section>
+
+</div>
+</div>
+
+<div class="progress" aria-hidden="true"></div>
+<nav class="bar" aria-label="簡報控制">
+  <button class="ctl" id="ov" type="button">全部頁面</button>
+  <button class="ctl" id="prev" type="button">上一頁</button>
+  <span class="count" aria-live="polite"></span>
+  <button class="ctl" id="next" type="button">下一頁</button>
+  <span class="hint">鍵盤左右鍵翻頁，按 O 看全部頁面</span>
+  <span class="spacer"></span>
+  <a class="ctl" href="https://diedy-cw.github.io/20261207-NiemanLab2027新聞業預測/" target="_blank" rel="noopener">閱讀完整報告</a>
+</nav>
+<div class="overview" role="dialog" aria-label="全部頁面">
+  <h2>全部頁面</h2>
+  <div class="ov-grid"></div>
+</div>
+
+<script>
+(function () {
+  var deck = document.getElementById('deck');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var count = document.querySelector('.count');
+  var progress = document.querySelector('.progress');
+  var prevBtn = document.getElementById('prev');
+  var nextBtn = document.getElementById('next');
+  var ov = document.querySelector('.overview');
+  var ovGrid = document.querySelector('.ov-grid');
+  var n = slides.length, cur = 0;
+
+  slides.forEach(function (s, i) {
+    var num = s.querySelector('.s-num');
+    if (num) num.textContent = (i + 1) + ' / ' + n;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = '<span class="on">' + (i + 1) + '</span><span></span>';
+    b.lastChild.textContent = s.dataset.title;
+    b.addEventListener('click', function () { closeOv(); go(i); });
+    ovGrid.appendChild(b);
+  });
+
+  function reflow() { return document.body.classList.contains('reflow'); }
+
+  function go(i) {
+    cur = Math.max(0, Math.min(n - 1, i));
+    if (reflow()) { slides[cur].scrollIntoView(); }
+    slides.forEach(function (s, j) { s.classList.toggle('active', j === cur); });
+    count.textContent = (cur + 1) + ' / ' + n;
+    progress.style.width = ((cur + 1) / n * 100) + '%';
+    prevBtn.disabled = cur === 0;
+    nextBtn.disabled = cur === n - 1;
+    Array.prototype.forEach.call(ovGrid.children, function (b, j) { b.classList.toggle('cur', j === cur); });
+    var h = '#' + (cur + 1);
+    if (location.hash !== h) history.replaceState(null, '', h);
+  }
+
+  function fit() {
+    var w = window.innerWidth, h = window.innerHeight;
+    var narrow = w < 760 || (h < 460 && w < 1000);
+    document.body.classList.toggle('reflow', narrow);
+    if (narrow) { deck.style.transform = ''; return; }
+    var bar = 52, s = Math.min(w / 1280, (h - bar) / 720);
+    deck.style.transform = 'scale(' + s + ') translate(-50%, -50%)';
+  }
+
+  function openOv() { ov.classList.add('open'); var c = ovGrid.children[cur]; if (c) c.focus(); }
+  function closeOv() { ov.classList.remove('open'); }
+
+  prevBtn.addEventListener('click', function () { go(cur - 1); });
+  nextBtn.addEventListener('click', function () { go(cur + 1); });
+  document.getElementById('ov').addEventListener('click', function () { ov.classList.contains('open') ? closeOv() : openOv(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key;
+    if (k === 'o' || k === 'O') { ov.classList.contains('open') ? closeOv() : openOv(); return; }
+    if (k === 'Escape') { closeOv(); return; }
+    if (ov.classList.contains('open') || reflow()) return;
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ') { e.preventDefault(); go(cur + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(cur - 1); }
+    else if (k === 'Home') { go(0); }
+    else if (k === 'End') { go(n - 1); }
+  });
+
+  var tx = null, ty = null;
+  document.querySelector('.stage').addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  document.querySelector('.stage').addEventListener('touchend', function (e) {
+    if (tx === null || reflow()) return;
+    var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1));
+    tx = null;
+  });
+
+  window.addEventListener('resize', fit);
+  window.addEventListener('hashchange', function () { var i = parseInt(location.hash.slice(1), 10); if (i) go(i - 1); });
+
+  fit();
+  var start = parseInt(location.hash.slice(1), 10);
+  go(start ? start - 1 : 0);
+  if (reflow() && !start) window.scrollTo(0, 0);
+})();
+</script>
+</body>
+</html>
